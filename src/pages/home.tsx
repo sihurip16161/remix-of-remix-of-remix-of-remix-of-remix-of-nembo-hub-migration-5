@@ -657,6 +657,8 @@ export default function Home() {
             const isKalaMuda = "kind" in slide && slide.kind === "kala-muda";
             const isWelcomeVideo = "kind" in slide && slide.kind === "welcome-video";
             const isGgs = "theme" in slide && slide.theme === "ggs";
+            // Foto yang subjeknya di sisi kanan dan kirinya gelap: digeser saat kartu berada di belakang sebelah kiri.
+            const subjekDiKanan = isGgs || ("image" in slide && (slide.image === posterCarouselPasarSeni || slide.image === posterCarouselLomba));
             const instagramHandle = "instagramHandle" in slide && slide.instagramHandle
               ? slide.instagramHandle
               : "nempo.id";
@@ -814,8 +816,7 @@ export default function Home() {
                       fetchPriority={isActive ? "high" : "low"}
                       decoding="async"
                       className="w-full h-full object-cover"
-                      // Foto GGS gelap di sisi kiri: saat kartu di belakang sebelah kiri, geser fotonya supaya kursi dan pohon tetap terlihat.
-                      style={isGgs ? { transform: isPrev && !isMobile ? "translateX(-52%)" : "translateX(0)", transition: "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)" } : undefined}
+                      style={subjekDiKanan ? { transform: isPrev && !isMobile ? "translateX(-52%)" : "translateX(0)", transition: "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)" } : undefined}
                     />
                     <div
                       className="absolute inset-0"
