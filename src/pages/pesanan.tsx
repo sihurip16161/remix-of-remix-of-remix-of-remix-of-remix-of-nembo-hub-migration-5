@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Check, ChevronUp, Copy, MessageCircle, Plus, Trash2, X } from "lucide-react";
+import { ChevronUp, MessageCircle, Plus, Trash2, X } from "lucide-react";
 import { GgsTreatmentPicker } from "@/components/ggs-treatment-picker";
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
@@ -10,7 +10,6 @@ import {
   GGS_PROMO_KODE,
   GGS_JENIS_KELAMIN,
   GGS_STATUS_PEMESAN,
-  GGS_REKENING,
   GGS_TOTAL_OLEH_ADMIN,
   totalGgs,
   GGS_STUDIO,
@@ -43,24 +42,6 @@ export default function PesananPage() {
   const [jam, setJam] = useState("");
   const [catatan, setCatatan] = useState("");
   const [terkirim, setTerkirim] = useState<string | null>(null);
-  const [disalin, setDisalin] = useState(false);
-  const salinRekening = () => {
-    void navigator.clipboard?.writeText(GGS_REKENING.nomor).then(() => setDisalin(true), () => setDisalin(false));
-  };
-  const rekening = (
-    <div className="pesanan-bank">
-      <p className="ggs-form-label">Transfer ke rekening</p>
-      <p className="pesanan-bank-name">{GGS_REKENING.bank}</p>
-      <div className="pesanan-bank-row">
-        <p className="pesanan-bank-no"><span className="sr-only">Nomor rekening </span>{GGS_REKENING.nomor}</p>
-        <button type="button" onClick={salinRekening} className="pesanan-copy" aria-label="Salin nomor rekening">
-          {disalin ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-          {disalin ? "Tersalin" : "Salin"}
-        </button>
-      </div>
-      <p className="pesanan-sub">Atas nama {GGS_REKENING.atasNama}</p>
-    </div>
-  );
   const ada = items.length > 0;
   const total = totalGgs(items);
   const perStudio = GGS_STUDIO.map((studio) => ({ studio, items: items.filter((i) => i.studio === studio.id) })).filter((g) => g.items.length > 0);
@@ -218,7 +199,6 @@ export default function PesananPage() {
                   <span className="ggs-form-label">Kode promo</span>
                   <input readOnly value={GGS_PROMO_KODE} className="ggs-input ggs-input-kode" />
                 </label>
-                {rekening}
               </div>
 
               <section className="pesanan-card pesanan-summary" aria-labelledby="pesanan-ringkasan">

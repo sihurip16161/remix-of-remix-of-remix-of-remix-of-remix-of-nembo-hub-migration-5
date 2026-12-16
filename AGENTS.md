@@ -58,4 +58,4 @@ use the editor.
 - The mobile bottom navigation's fourth item is Pesanan (`/pesanan`), not Portofolio; the portfolio page stays reachable from the homepage; why: the owner wants orders one tap away.
 - The `/pesanan` page adds and removes treatments in place through `GgsTreatmentPicker`, never by linking back to the promo page; why: leaving the page loses what the visitor already typed in the order form.
 - `totalGgs` returns no total when any chosen treatment has a price range or a "from" price, and every surface then shows the admin-will-total text instead; why: the owner does not want a guessed amount shown.
-- Order totals come from `totalGgs` and the payment account from `GGS_REKENING` in the promo data module; the `/pesanan` summary and the WhatsApp message both read them; why: the amount and account the visitor sees must match what the studio receives.
+- Order totals come from `totalGgs`; the payment account `GGS_REKENING` in the promo data module is written only into the WhatsApp order message, never rendered on `/pesanan` or any other page; why: the owner wants the account number to reach the customer only after the order is sent to WhatsApp.
