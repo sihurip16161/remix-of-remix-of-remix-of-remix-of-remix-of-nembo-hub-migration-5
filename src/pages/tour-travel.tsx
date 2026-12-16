@@ -9,7 +9,8 @@ import jeepPinesUrl from "@/assets/jeep-rombongan-3.webp";
 import jeepCurugUrl from "@/assets/jeep-rombongan-4.webp";
 import jeepSituUrl from "@/assets/jeep-rombongan-5.webp";
 import jeepCikurayUrl from "@/assets/jeep-rombongan-6.webp";
-import jeepConvoyUrl from "@/assets/jeep-convoy.webp";
+import jeepConvoyUrl from "@/assets/jeep-konvoi-kebun-teh.webp";
+import jeepGroupUrl from "@/assets/jeep-rombongan-puncak.webp";
 import { Link } from "@/lib/wouter";
 import { ClipboardList, Lock } from "lucide-react";
 import { Burst, Reveal, Ring, SectionHead, StickerIcon, eoIconCss, hand } from "@/components/eo-style";
@@ -103,7 +104,10 @@ export default function TourTravelPage() {
           <p className="text-xs text-muted-foreground">Isi nama, rute, tanggal, dan jumlah peserta — pesanannya masuk ke WhatsApp NEMPO.</p>
         </div>
         <Reveal delay={80}><div className="relative mt-6 overflow-hidden rounded-3xl border-2 border-dashed border-border">
-          <img src={jeepConvoyUrl} alt="Konvoi jeep wisata di jalur pegunungan" className="h-40 w-full object-cover sm:h-60" loading="lazy" width={1200} height={540} />
+          <div className="grid sm:grid-cols-2">
+            <img src={jeepConvoyUrl} alt="Rombongan di atas dua jeep wisata di jalur kebun teh" className="h-40 w-full object-cover sm:h-60" loading="lazy" width={1080} height={480} />
+            <img src={jeepGroupUrl} alt="Rombongan berfoto di atas jeep dengan latar pegunungan" className="hidden h-60 w-full object-cover sm:block" loading="lazy" width={1080} height={480} />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/80 via-brand-navy/40 to-transparent" />
           <div className="absolute inset-y-0 left-0 flex max-w-sm flex-col justify-center gap-2 p-5 sm:max-w-md sm:p-8">
             <p className={`${hand} text-lg text-brand-sky sm:text-2xl`}>satu jeep, tiga orang, satu cerita</p>
