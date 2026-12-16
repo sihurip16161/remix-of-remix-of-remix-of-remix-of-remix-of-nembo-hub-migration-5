@@ -1,4 +1,5 @@
 import {
+  BadgePercent,
   BedDouble,
   Building2,
   CalendarRange,
@@ -6,7 +7,6 @@ import {
   GraduationCap,
   Heart,
   Instagram,
-  KeyRound,
   Lightbulb,
   Mail,
   Package,
@@ -36,6 +36,6 @@ export const mainNavItems = [
   { id: "produk-custom", href: "/produk-custom", label: "Produk Custom", icon: Package, color: "#087C70", bg: "#D9F0ED" },
   { id: "year-book", href: "/year-book", label: "Momen Digital", icon: GraduationCap, color: "#2B3FD8", bg: "#E4E9FF" },
   { id: "program", href: "/program", label: "Program", icon: CalendarRange, color: "#0F766E", bg: "#CCFBF1" },
-  { id: "client-access", href: "/client-access", label: "Client Access", icon: KeyRound, color: "#9D174D", bg: "#FCE7F3" },
+  { id: "promo", href: "/promo-ggs-beauty", label: "Promo", icon: BadgePercent, color: "#9D174D", bg: "#FCE7F3" },
   { id: "lomba", href: "/lomba", label: "Lomba", icon: Trophy, color: "#B7791F", bg: "#FDF0D5" },
 ] as const;

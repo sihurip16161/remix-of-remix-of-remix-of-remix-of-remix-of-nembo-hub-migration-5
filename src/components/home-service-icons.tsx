@@ -189,18 +189,15 @@ function ServiceArt({ id }: ServiceArtProps) {
           <circle cx="42" cy="38" r="4" fill={gold} stroke={outline} strokeWidth="1.2" />
         </>
       );
-    case "client-access":
+    case "promo":
       return (
         <>
           <ellipse cx="32" cy="57" rx="16" ry="3" fill="#9D174D" opacity=".18" />
-          <rect x="14" y="12" width="36" height="30" rx="5" fill={cream} stroke={outline} strokeWidth="2.1" />
-          <path d="M14 20h36" stroke={outline} strokeWidth="2" />
-          <circle cx="19" cy="16" r="1.3" fill="#DB2777" />
-          <circle cx="23.5" cy="16" r="1.3" fill={gold} />
-          <circle cx="30" cy="40" r="7" fill={gold} stroke={outline} strokeWidth="2" />
-          <circle cx="30" cy="40" r="2.2" fill={cream} stroke={outline} strokeWidth="1.3" />
-          <path d="M36.5 40H50m-4 0v5m-4-5v4" stroke={outline} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M21 28h12" stroke="#9D174D" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M12 16a4 4 0 0 1 4-4h17l19 19a4 4 0 0 1 0 5.6L37.6 51a4 4 0 0 1-5.6 0L12 31V16Z" fill={cream} stroke={outline} strokeWidth="2.1" strokeLinejoin="round" />
+          <circle cx="21" cy="21" r="3" fill={gold} stroke={outline} strokeWidth="1.6" />
+          <path d="M27 40 40 27" stroke="#DB2777" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="28.5" cy="29.5" r="3" fill="#DB2777" />
+          <circle cx="38.5" cy="38" r="3" fill="#DB2777" />
         </>
       );
     case "lomba":

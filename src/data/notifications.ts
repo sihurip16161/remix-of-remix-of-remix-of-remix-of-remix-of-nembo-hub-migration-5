@@ -10,6 +10,8 @@
  * situs ini sendiri.
  */
 
+import { GGS_PROMO_BERLAKU_SAMPAI, GGS_PROMO_DISKON_PERSEN, GGS_PROMO_KODE, promoGgsAktif } from "@/data/ggs-beauty-promo";
+
 export type NotificationType = "info" | "update" | "promo" | "event" | "warning";
 
 export type NotificationItem = {
@@ -62,11 +64,21 @@ export const notificationItems: NotificationItem[] = [
   },
 ];
 
+/** Promo mitra GGS: tampil paling atas, hanya selama promonya masih berlaku. */
+export const ggsPromoNotification: NotificationItem = {
+  id: 5,
+  type: "promo",
+  title: `Diskon ${GGS_PROMO_DISKON_PERSEN}% treatment GGS Beauty`,
+  message: `Promo Nempo × GGS Beauty untuk pelajar dan mahasiswa. Pakai kode ${GGS_PROMO_KODE} saat pesan treatment, berlaku sampai ${GGS_PROMO_BERLAKU_SAMPAI}.`,
+  href: "/promo-ggs-beauty",
+  hoursAgo: 0.2,
+};
+
 export type Notification = NotificationItem & { created_at: string };
 
 /** Urut dari yang terbaru, dengan created_at dihitung dari hari ini. */
 export function buildNotifications(now: Date = new Date()): Notification[] {
-  return notificationItems
+  return [...(promoGgsAktif(now) ? [ggsPromoNotification] : []), ...notificationItems]
     .map((item) => ({
       ...item,
       created_at: new Date(now.getTime() - item.hoursAgo * 3_600_000).toISOString(),

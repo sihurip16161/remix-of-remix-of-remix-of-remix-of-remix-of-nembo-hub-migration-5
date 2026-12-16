@@ -211,3 +211,5 @@
 - [x] Halaman Pesanan: tanpa total bila ada harga rentang, diganti tulisan harga ditotalkan admin
 - [x] Formulir Pesanan: nomor WhatsApp, jenis kelamin, status umum/pelajar/mahasiswa, keterangan lain
 - [x] Formulir Pesanan: nomor induk pelajar / nomor identitas mahasiswa bila status pelajar atau mahasiswa
+- [x] 16 Des 2026: Menu Client Access diganti menjadi Promo (membuka halaman promo GGS).
+- [x] 16 Des 2026: Promo GGS dimasukkan ke notifikasi (hanya selama promo berlaku).
