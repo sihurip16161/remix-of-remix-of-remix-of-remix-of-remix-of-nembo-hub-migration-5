@@ -850,11 +850,18 @@ export default function Home() {
                     </a>
                   </div>
                   <div className="max-w-[480px]">
-                    <h2 className="max-w-[440px] text-balance text-[20px] min-[400px]:text-[22px] md:text-[26px] lg:text-[36px] font-black leading-[1.06] tracking-[-0.045em] text-white">
+                    <h2 className={isGgs
+                      ? "max-w-[172px] text-balance text-[16px] min-[400px]:text-[17px] md:max-w-[440px] md:text-[22px] lg:text-[25px] font-black leading-[1.08] tracking-[-0.04em] text-white"
+                      : "max-w-[440px] text-balance text-[20px] min-[400px]:text-[22px] md:text-[26px] lg:text-[36px] font-black leading-[1.06] tracking-[-0.045em] text-white"}>
                       {copy.title}
                     </h2>
                     <p className="mt-2 max-w-[390px] text-[11px] md:text-[13px] leading-relaxed text-white/80">
-                      {copy.description}
+                      {isGgs ? (
+                        <>
+                          <span className="md:hidden">Pakai kode {GGS_PROMO_KODE}</span>
+                          <span className="hidden md:inline">{copy.description}</span>
+                        </>
+                      ) : copy.description}
                     </p>
                     {isWelcomeVideo && (
                       <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Wilayah yang dibuka">
