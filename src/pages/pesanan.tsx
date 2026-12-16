@@ -48,7 +48,7 @@ export default function PesananPage() {
     void navigator.clipboard?.writeText(GGS_REKENING.nomor).then(() => setDisalin(true), () => setDisalin(false));
   };
   const rekening = (
-    <div className="pesanan-card pesanan-bank">
+    <div className="pesanan-bank">
       <p className="ggs-form-label">Transfer ke rekening</p>
       <p className="pesanan-bank-name">{GGS_REKENING.bank}</p>
       <div className="pesanan-bank-row">
@@ -104,9 +104,8 @@ export default function PesananPage() {
           {terkirim && (
             <>
               <p className="pesanan-card pesanan-sent" role="status">
-                Pesanan GGS {terkirim} sudah dibuka di WhatsApp. Tekan kirim di WhatsApp supaya sampai ke studio. Setelah admin kasir mengonfirmasi jadwal dan total akhirnya, transfer ke rekening di bawah ini. Nomor rekening juga sudah tertulis di pesan WhatsApp.
+                Pesanan GGS {terkirim} sudah dibuka di WhatsApp. Tekan kirim di WhatsApp supaya sampai ke studio. Setelah admin kasir mengonfirmasi jadwal dan total akhirnya, transfer ke rekening yang tertulis di pesan WhatsApp itu.
               </p>
-              {!ada && rekening}
             </>
           )}
 
@@ -219,6 +218,7 @@ export default function PesananPage() {
                   <span className="ggs-form-label">Kode promo</span>
                   <input readOnly value={GGS_PROMO_KODE} className="ggs-input ggs-input-kode" />
                 </label>
+                {rekening}
               </div>
 
               <section className="pesanan-card pesanan-summary" aria-labelledby="pesanan-ringkasan">
@@ -251,7 +251,6 @@ export default function PesananPage() {
                 </dl>
                 <p className="pesanan-note">{total ? GGS_CATATAN_TOTAL : `Ada treatment dengan harga rentang, jadi totalnya belum bisa dihitung di sini. ${GGS_TOTAL_OLEH_ADMIN}`}</p>
               </section>
-              {rekening}
 
               <div className="pesanan-send">
                 {perStudio.map(({ studio }) => (
