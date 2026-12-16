@@ -2,12 +2,12 @@ import { ArrowRight, CarFront, ChevronRight, Clock } from "lucide-react";
 import { DeerMascot } from "@/components/deer-mascot";
 import { Link } from "@/lib/wouter";
 import { jeepGarut, jeepSellPrice, jeepTripSlug, formatRupiah } from "@/data/jeep-garut";
-import sunrise from "@/assets/home-thumbs/jeep-sunrise-guntur.webp";
-import lava from "@/assets/home-thumbs/jeep-guntur-lava.webp";
-import pines from "@/assets/home-thumbs/jeep-hutan-pinus.webp";
-import curug from "@/assets/home-thumbs/jeep-curug.webp";
-import situ from "@/assets/home-thumbs/jeep-situ.webp";
-import cikuray from "@/assets/home-thumbs/jeep-cikuray.webp";
+import sunrise from "@/assets/home-thumbs/jeep-rombongan-1.webp";
+import lava from "@/assets/home-thumbs/jeep-rombongan-2.webp";
+import pines from "@/assets/home-thumbs/jeep-rombongan-3.webp";
+import curug from "@/assets/home-thumbs/jeep-rombongan-4.webp";
+import situ from "@/assets/home-thumbs/jeep-rombongan-5.webp";
+import cikuray from "@/assets/home-thumbs/jeep-rombongan-6.webp";
 
 const FOTO = [sunrise, lava, pines, curug, situ, cikuray];
 

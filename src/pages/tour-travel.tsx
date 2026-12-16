@@ -3,12 +3,12 @@ import { ArrowRight, ArrowUpRight, Check, Clapperboard, Compass, Link2, MapPinne
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import friendsUrl from "@/assets/tour-friends.webp";
 import coastUrl from "@/assets/tour-coast.webp";
-import jeepSunriseUrl from "@/assets/jeep-sunrise-guntur.webp";
-import jeepLavaUrl from "@/assets/jeep-guntur-lava.webp";
-import jeepPinesUrl from "@/assets/jeep-hutan-pinus.webp";
-import jeepCurugUrl from "@/assets/jeep-curug.webp";
-import jeepSituUrl from "@/assets/jeep-situ.webp";
-import jeepCikurayUrl from "@/assets/jeep-cikuray.webp";
+import jeepSunriseUrl from "@/assets/jeep-rombongan-1.webp";
+import jeepLavaUrl from "@/assets/jeep-rombongan-2.webp";
+import jeepPinesUrl from "@/assets/jeep-rombongan-3.webp";
+import jeepCurugUrl from "@/assets/jeep-rombongan-4.webp";
+import jeepSituUrl from "@/assets/jeep-rombongan-5.webp";
+import jeepCikurayUrl from "@/assets/jeep-rombongan-6.webp";
 import jeepConvoyUrl from "@/assets/jeep-convoy.webp";
 import { Link } from "@/lib/wouter";
 import { ClipboardList, Lock } from "lucide-react";
