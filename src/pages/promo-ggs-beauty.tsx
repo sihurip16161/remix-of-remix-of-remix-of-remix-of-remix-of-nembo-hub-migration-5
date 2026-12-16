@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowDown, Check, Clock, Copy, Instagram, MessageCircle } from "lucide-react";
-import ggsBannerImage from "@/assets/home-services/ggs-beauty-promo.webp";
+import ggsBannerImage from "@/assets/home-services/ggs-promo-mahasiswa-nail-barber.webp";
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
 import { tambahPesananGgs } from "@/hooks/use-ggs-cart";

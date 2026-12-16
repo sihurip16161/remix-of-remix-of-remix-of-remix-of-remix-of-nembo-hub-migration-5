@@ -149,7 +149,7 @@ const LOMBA_HERO_SLIDE: HeroBanner = {
 /** Slide pertama Beranda selama promo GGS Beauty masih berlaku. */
 const GGS_PROMO_HERO_SLIDE: HeroBanner = {
   id: 102,
-  title: `Diskon ${GGS_PROMO_DISKON_PERSEN}% treatment GGS Beauty`,
+  title: `Diskon ${GGS_PROMO_DISKON_PERSEN}% treatment GGS Beauty untuk pelajar dan mahasiswa`,
   subtitle: "Promo",
   description: `Promo Natal & Tahun Baru. Pakai kode ${GGS_PROMO_KODE}, berlaku sampai ${GGS_PROMO_BERLAKU_SAMPAI}.`,
   category: "NEMPO × GGS BEAUTY",

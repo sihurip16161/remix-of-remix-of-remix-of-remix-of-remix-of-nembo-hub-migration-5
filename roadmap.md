@@ -10,6 +10,8 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [ ] 16 Des 2026: Banner di halaman promo GGS diganti foto pelajar/mahasiswa yang berbeda dari banner beranda.
+- [x] 16 Des 2026: Tulisan banner utama GGS menjadi "Diskon 30% treatment GGS Beauty untuk pelajar dan mahasiswa".
 - [x] 16 Des 2026: Banner utama GGS di beranda memakai foto pelajar SMA dan mahasiswa Indonesia (cewek dan cowok) sedang treatment.
 - [x] 16 Des 2026: Nomor rekening dihapus dari halaman Pesanan; hanya tertulis di teks pesanan yang terkirim ke WhatsApp.
 - [x] 16 Des 2026: Banner jeep di halaman Tour and Travel memakai dua foto rombongan dari pemilik (berdampingan di layar lebar, satu foto di ponsel); foto konvoi lama dihapus.
