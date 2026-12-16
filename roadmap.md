@@ -10,6 +10,7 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [x] 16 Des 2026: Banner utama GGS di beranda memakai foto pelajar SMA dan mahasiswa Indonesia (cewek dan cowok) sedang treatment.
 - [x] 16 Des 2026: Nomor rekening dihapus dari halaman Pesanan; hanya tertulis di teks pesanan yang terkirim ke WhatsApp.
 - [x] 16 Des 2026: Banner jeep di halaman Tour and Travel memakai dua foto rombongan dari pemilik (berdampingan di layar lebar, satu foto di ponsel); foto konvoi lama dihapus.
 - [x] 16 Des 2026: Foto keenam card Wisata Jeep (beranda + Tour and Travel) diganti foto rombongan dari pemilik.

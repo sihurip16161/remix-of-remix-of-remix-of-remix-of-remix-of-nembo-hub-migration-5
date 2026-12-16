@@ -19,7 +19,7 @@ import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
 import { NempoServicesSection } from "@/components/nempo-services-section";
 import { festiveSeason } from "@/lib/festive-season";
-import ggsPromoBannerImage from "@/assets/home-services/ggs-beauty-promo.webp";
+import ggsPromoBannerImage from "@/assets/home-services/ggs-pelajar-mahasiswa.webp";
 import { GGS_PROMO_BERLAKU_SAMPAI, GGS_PROMO_DISKON_PERSEN, GGS_PROMO_KODE, promoGgsAktif } from "@/data/ggs-beauty-promo";
 import { NempoHomeCtaBanner } from "@/components/nempo-home-cta-banner";
 import { KALA_MUDA_WELCOME_SLIDE, type KalaMudaWelcomeSlide } from "@/data/kala-muda-welcome";
