@@ -223,3 +223,4 @@
 - [x] 18 Des 2026: Halaman Family Gathering dipercantik (pembuka, langkah, fasilitas, tiket rencana).
 - [x] 18 Des 2026: Family Gathering: pilih kota langsung di bagian paling atas halaman seperti aplikasi travel (kotak cari).
 - [x] 18 Des 2026: Family Gathering: bagian "Semua sudah diurus" jadi slider geser ke samping, berjalan otomatis dan bisa disentuh.
+- [x] 18 Des 2026: Family Gathering: tampilan dibuat seperti contoh gambar kiriman pemilik (IMG_6472, IMG_6473).
