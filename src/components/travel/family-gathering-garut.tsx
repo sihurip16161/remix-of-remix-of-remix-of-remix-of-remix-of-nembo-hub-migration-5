@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
-import { ArrowRight, BedDouble, ChevronLeft, ChevronRight, Pause, Play, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, ChevronLeft, ChevronRight, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
 import coverUrl from "@/assets/family-gathering-garut.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
@@ -133,8 +133,7 @@ export function FamilyGatheringGarut() {
                 <h2 className="text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">Semua sudah diurus</h2>
                 <p className="mt-1 text-sm text-muted-foreground">Rombongan tinggal datang dan menikmati perjalanannya.</p>
               </div>
-              <div className="flex shrink-0 gap-2">
-                <button type="button" aria-label={jalan ? "Hentikan slider fasilitas" : "Jalankan slider fasilitas"} onClick={() => setJalan((j) => !j)} className="grid size-10 place-items-center rounded-full border border-border bg-card text-brand-navy transition hover:bg-secondary">{jalan ? <Pause className="size-4" /> : <Play className="size-4" />}</button>
+              <div className="hidden shrink-0 gap-2 sm:flex">
                 <button type="button" aria-label="Fasilitas sebelumnya" onClick={() => geser(-1)} className="hidden size-10 place-items-center rounded-full border border-border bg-card text-brand-navy transition hover:bg-secondary sm:grid"><ChevronLeft className="size-5" /></button>
                 <button type="button" aria-label="Fasilitas berikutnya" onClick={() => geser(1)} className="hidden size-10 place-items-center rounded-full border border-border bg-card text-brand-navy transition hover:bg-secondary sm:grid"><ChevronRight className="size-5" /></button>
               </div>
