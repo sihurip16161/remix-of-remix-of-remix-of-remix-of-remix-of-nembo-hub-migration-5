@@ -117,7 +117,7 @@ export const GGS_KATEGORI: GgsKategori[] = [
   },
   {
     id: "colour",
-    label: "Colour",
+    label: "Colouring",
     kelompok: [
       {
         judul: "Colouring Full Warna · No Bleaching",
@@ -128,20 +128,14 @@ export const GGS_KATEGORI: GgsKategori[] = [
         items: [p("Pendek", 350000, 450000), p("Sedang", 400000, 600000), p("Panjang", 550000, 800000)],
       },
       {
-        judul: "Creambath",
-        items: [
-          p("Creambath cultusia", 80000),
-          p("Creambath CBD", 120000),
-          p("Creambath makarizo", 120000),
-          p("Creambath L’Oréal", 150000),
-          p("Creambath L’Oréal warna", 175000),
-        ],
+        judul: "Colouring Highlight",
+        items: [p("Pendek", 350000), p("Sedang", 450000, 700000), p("Panjang", 650000, 1000000)],
       },
     ],
   },
   {
     id: "treatment",
-    label: "Treatment",
+    label: "Hair Treatment",
     kelompok: [
       {
         judul: "Hair Treatment",
@@ -154,16 +148,22 @@ export const GGS_KATEGORI: GgsKategori[] = [
         ],
       },
       {
+        judul: "Creambath",
+        items: [
+          p("Creambath cultusia", 80000),
+          p("Creambath CBD", 120000),
+          p("Creambath makarizo", 120000),
+          p("Creambath L’Oréal", 150000),
+          p("Creambath L’Oréal warna", 175000),
+        ],
+      },
+      {
         judul: "Keratin Treatment",
         items: [p("Pendek (tipis – tebal)", 550000), p("Sedang (tipis – tebal)", 650000, 700000), p("Panjang", 600000, 800000)],
       },
       {
         judul: "Keratin Smoothing",
         items: [p("Pendek", 350000), p("Sedang", 450000, 550000), p("Panjang", 600000, 800000)],
-      },
-      {
-        judul: "Colouring Highlight",
-        items: [p("Pendek", 350000), p("Sedang", 450000, 700000), p("Panjang", 650000, 1000000)],
       },
     ],
   },

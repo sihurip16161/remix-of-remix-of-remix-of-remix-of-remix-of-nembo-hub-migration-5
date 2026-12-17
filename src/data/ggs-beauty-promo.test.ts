@@ -159,3 +159,13 @@ describe("promo GGS Beauty", () => {
     expect(itemPesananGgs("body|Body Treatment|Tidak ada")).toBeNull();
   });
 });
+
+describe("susunan tab cewek GGS", () => {
+  const judul = (id: string) => GGS_KATEGORI.find((k) => k.id === id)?.kelompok.map((k) => k.judul);
+  it("menaruh semua colouring di tab Colouring", () => {
+    expect(judul("colour")).toEqual(["Colouring Full Warna · No Bleaching", "Colouring Full Warna · Bleaching", "Colouring Highlight"]);
+  });
+  it("menaruh creambath di tab Hair Treatment", () => {
+    expect(judul("treatment")).toEqual(["Hair Treatment", "Creambath", "Keratin Treatment", "Keratin Smoothing"]);
+  });
+});
