@@ -130,6 +130,23 @@ function ServiceArt({ id }: ServiceArtProps) {
           <path d="m50 9 1.2 3 3 1.2-3 1.3-1.2 3-1.3-3-3-1.3 3-1.2 1.3-3Z" fill={gold} stroke={outline} strokeWidth="1" />
         </>
       );
+    case "family-gathering":
+      return (
+        <>
+          <ellipse cx="32" cy="57" rx="19" ry="3" fill="#B45309" opacity=".2" />
+          <rect x="9" y="20" width="46" height="28" rx="7" fill="#F9B84B" stroke={outline} strokeWidth="2.1" />
+          <path d="M9 38h46" stroke={outline} strokeWidth="2" />
+          <rect x="14" y="25" width="10" height="9" rx="2.5" fill={cream} stroke={outline} strokeWidth="1.6" />
+          <rect x="27" y="25" width="10" height="9" rx="2.5" fill={cream} stroke={outline} strokeWidth="1.6" />
+          <rect x="40" y="25" width="10" height="9" rx="2.5" fill={cream} stroke={outline} strokeWidth="1.6" />
+          <circle cx="19" cy="30.5" r="2.4" fill="#0E7C66" />
+          <circle cx="32" cy="30.5" r="2.4" fill="#DB2777" />
+          <circle cx="45" cy="30.5" r="2.4" fill="#2563EB" />
+          <circle cx="20" cy="49" r="5" fill={cream} stroke={outline} strokeWidth="2.1" />
+          <circle cx="44" cy="49" r="5" fill={cream} stroke={outline} strokeWidth="2.1" />
+          <path d="M32 6s-4.5 3.4-4.5 6.6a4.5 4.5 0 0 0 9 0C36.500 9.400 32 6 32 6Z" fill="#E11D48" stroke={outline} strokeWidth="1.4" strokeLinejoin="round" transform="rotate(180 32 11.500)" />
+        </>
+      );
     case "nempo-community":
       return (
         <>

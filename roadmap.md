@@ -217,4 +217,4 @@
 - [x] 17 Des 2026: Halaman GGS: hapus kata-kata "bayar penuh di muka".
 - [x] 17 Des 2026: Halaman GGS: pisahkan Bundling Package dari treatment anak (tab sendiri-sendiri).
 - [x] 17 Des 2026: Formulir Pesanan: kolom nomor induk pelajar/mahasiswa dihapus (halaman + pesan WhatsApp).
-- [x] 18 Des 2026: Tour and Travel: paket Family Gathering Garut City Tour dengan pilihan tujuan, dikirim ke WhatsApp.
+- [x] 18 Des 2026: Paket Family Gathering Garut City Tour dengan pilihan tujuan, dikirim ke WhatsApp; menu dan halaman sendiri (/family-gathering) di kotak menu beranda.

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, Check, MapPin, MessageCircle } from "lucide-react";
 import coverUrl from "@/assets/family-gathering-garut.webp";
-import { Reveal, SectionHead } from "@/components/eo-style";
+import { Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { familyGathering as fg, waFamilyGatheringUrl, type FgDurasi } from "@/data/family-gathering-garut";
@@ -31,14 +31,11 @@ export function FamilyGatheringGarut() {
   };
 
   return (
-    <section id="family-gathering" className="scroll-mt-24 bg-brand-sky/40 px-5 py-12 sm:px-8 sm:py-16">
+    <section id="family-gathering" className="bg-brand-sky/40 px-5 py-8 sm:px-8 sm:py-12">
       <div className="mx-auto max-w-6xl">
-        <Reveal><SectionHead eyebrow={fg.label} title={fg.judul} note={fg.catatanTangan} /></Reveal>
-        <p className="mx-auto -mt-3 max-w-2xl text-center text-sm leading-6 text-muted-foreground">{fg.deskripsi}</p>
-
         <Reveal delay={80}>
-          <div className="mt-6 grid overflow-hidden rounded-3xl border-2 border-dashed border-border bg-card md:grid-cols-2">
-            <img src={coverUrl} alt="Keluarga besar berkumpul di tepi Situ Bagendit, Garut" className="aspect-[16/9] h-full w-full object-cover" loading="lazy" width={1280} height={720} />
+          <div className="grid overflow-hidden rounded-3xl border-2 border-dashed border-border bg-card md:grid-cols-2">
+            <img src={coverUrl} alt="Keluarga besar berkumpul di tepi Situ Bagendit, Garut" className="aspect-[16/9] h-full w-full object-cover" fetchPriority="high" width={1280} height={720} />
             <div className="p-5 sm:p-6">
               <h3 className="font-semibold">Fasilitas paket</h3>
               <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">

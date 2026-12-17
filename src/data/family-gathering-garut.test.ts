@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FG_SEMUA_TUJUAN, familyGathering, pesanFamilyGathering, waFamilyGatheringUrl, type FgPesanan } from "./family-gathering-garut";
+import { mainNavItems } from "./main-nav-items";
 
 const dasar: FgPesanan = { nama: " Bu Rina ", durasi: "2h1m", peserta: "40", tanggal: "2027-01-16", jemput: "Bandung", tujuan: [], kegiatan: [], tujuanLain: "", catatan: "" };
 
@@ -26,5 +28,11 @@ describe("paket Family Gathering Garut City Tour", () => {
     expect(pesan).not.toContain("Rp");
     expect(pesan).not.toContain("*Kegiatan Tambahan*");
     expect(waFamilyGatheringUrl(dasar)).toMatch(/^https:\/\/wa\.me\/6285724981356\?text=/);
+  });
+
+  it("punya menu sendiri di kotak menu beranda yang membuka halamannya", () => {
+    expect(mainNavItems.find((i) => i.id === "family-gathering")?.href).toBe("/family-gathering");
+    expect(readFileSync("src/nempo-app.tsx", "utf8")).toContain('path="/family-gathering"');
+    expect(readFileSync("src/routes/family-gathering.tsx", "utf8")).toContain('createFileRoute("/family-gathering")');
   });
 });

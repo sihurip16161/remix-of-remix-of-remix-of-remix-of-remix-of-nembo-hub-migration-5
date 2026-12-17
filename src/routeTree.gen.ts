@@ -17,6 +17,7 @@ import { Route as CustomGarutRouteImport } from './routes/custom-garut'
 import { Route as DesignCreativeRouteImport } from './routes/design-creative'
 import { Route as DonasiBibitRouteImport } from './routes/donasi-bibit'
 import { Route as EventOrganizerRouteImport } from './routes/event-organizer'
+import { Route as FamilyGatheringRouteImport } from './routes/family-gathering'
 import { Route as GarutBeansRouteImport } from './routes/garut-beans'
 import { Route as KolaborasiAcaraRouteImport } from './routes/kolaborasi-acara'
 import { Route as KomunitasRouteImport } from './routes/komunitas'
@@ -117,6 +118,11 @@ const DonasiBibitRoute = DonasiBibitRouteImport.update({
 const EventOrganizerRoute = EventOrganizerRouteImport.update({
   id: '/event-organizer',
   path: '/event-organizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FamilyGatheringRoute = FamilyGatheringRouteImport.update({
+  id: '/family-gathering',
+  path: '/family-gathering',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GarutBeansRoute = GarutBeansRouteImport.update({
@@ -448,6 +454,7 @@ export interface FileRoutesByFullPath {
   '/design-creative': typeof DesignCreativeRoute
   '/donasi-bibit': typeof DonasiBibitRoute
   '/event-organizer': typeof EventOrganizerRoute
+  '/family-gathering': typeof FamilyGatheringRoute
   '/garut-beans': typeof GarutBeansRouteWithChildren
   '/kolaborasi-acara': typeof KolaborasiAcaraRoute
   '/komunitas': typeof KomunitasRoute
@@ -519,6 +526,7 @@ export interface FileRoutesByTo {
   '/design-creative': typeof DesignCreativeRoute
   '/donasi-bibit': typeof DonasiBibitRoute
   '/event-organizer': typeof EventOrganizerRoute
+  '/family-gathering': typeof FamilyGatheringRoute
   '/garut-beans': typeof GarutBeansRouteWithChildren
   '/kolaborasi-acara': typeof KolaborasiAcaraRoute
   '/komunitas': typeof KomunitasRoute
@@ -591,6 +599,7 @@ export interface FileRoutesById {
   '/design-creative': typeof DesignCreativeRoute
   '/donasi-bibit': typeof DonasiBibitRoute
   '/event-organizer': typeof EventOrganizerRoute
+  '/family-gathering': typeof FamilyGatheringRoute
   '/garut-beans': typeof GarutBeansRouteWithChildren
   '/kolaborasi-acara': typeof KolaborasiAcaraRoute
   '/komunitas': typeof KomunitasRoute
@@ -664,6 +673,7 @@ export interface FileRouteTypes {
     | '/design-creative'
     | '/donasi-bibit'
     | '/event-organizer'
+    | '/family-gathering'
     | '/garut-beans'
     | '/kolaborasi-acara'
     | '/komunitas'
@@ -735,6 +745,7 @@ export interface FileRouteTypes {
     | '/design-creative'
     | '/donasi-bibit'
     | '/event-organizer'
+    | '/family-gathering'
     | '/garut-beans'
     | '/kolaborasi-acara'
     | '/komunitas'
@@ -806,6 +817,7 @@ export interface FileRouteTypes {
     | '/design-creative'
     | '/donasi-bibit'
     | '/event-organizer'
+    | '/family-gathering'
     | '/garut-beans'
     | '/kolaborasi-acara'
     | '/komunitas'
@@ -878,6 +890,7 @@ export interface RootRouteChildren {
   DesignCreativeRoute: typeof DesignCreativeRoute
   DonasiBibitRoute: typeof DonasiBibitRoute
   EventOrganizerRoute: typeof EventOrganizerRoute
+  FamilyGatheringRoute: typeof FamilyGatheringRoute
   GarutBeansRoute: typeof GarutBeansRouteWithChildren
   KolaborasiAcaraRoute: typeof KolaborasiAcaraRoute
   KomunitasRoute: typeof KomunitasRoute
@@ -982,6 +995,13 @@ declare module '@tanstack/react-router' {
       path: '/event-organizer'
       fullPath: '/event-organizer'
       preLoaderRoute: typeof EventOrganizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/family-gathering': {
+      id: '/family-gathering'
+      path: '/family-gathering'
+      fullPath: '/family-gathering'
+      preLoaderRoute: typeof FamilyGatheringRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/garut-beans': {
@@ -1489,6 +1509,7 @@ const rootRouteChildren: RootRouteChildren = {
   DesignCreativeRoute: DesignCreativeRoute,
   DonasiBibitRoute: DonasiBibitRoute,
   EventOrganizerRoute: EventOrganizerRoute,
+  FamilyGatheringRoute: FamilyGatheringRoute,
   GarutBeansRoute: GarutBeansRouteWithChildren,
   KolaborasiAcaraRoute: KolaborasiAcaraRoute,
   KomunitasRoute: KomunitasRoute,

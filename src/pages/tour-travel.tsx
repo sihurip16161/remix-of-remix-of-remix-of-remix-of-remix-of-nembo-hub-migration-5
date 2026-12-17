@@ -16,7 +16,7 @@ import { ClipboardList, Lock } from "lucide-react";
 import { Burst, Reveal, Ring, SectionHead, StickerIcon, eoIconCss, hand } from "@/components/eo-style";
 import { Layout } from "@/components/layout";
 import { TravelDeerCar } from "@/components/travel/travel-deer-car";
-import { FamilyGatheringGarut } from "@/components/travel/family-gathering-garut";
+import { familyGathering } from "@/data/family-gathering-garut";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { jeepGarut, jeepSellPrice, formatRupiah, jeepBookingEstimate, jeepBookingWaUrl, jeepTripFromSlug } from "@/data/jeep-garut";
@@ -77,7 +77,7 @@ export default function TourTravelPage() {
           <div className="eo-hero mt-4 flex flex-wrap items-center justify-center gap-2.5" style={{ animationDelay: "200ms" }}>
             <Button className="wed-sticker eo-btn-shine rounded-full bg-card px-5 text-brand hover:bg-card/90" onClick={() => consult(service)}>{content.heroButton}<ArrowUpRight /></Button>
             <Button className="wed-sticker eo-btn-shine rounded-full bg-primary px-5 text-primary-foreground hover:bg-primary/90" onClick={() => scrollTo("booking-jeep")}><MessageCircle />Booking Jeep<ArrowRight /></Button>
-            <Button className="wed-sticker eo-btn-shine rounded-full bg-brand-sky px-5 text-brand-navy hover:bg-brand-sky/90" onClick={() => scrollTo("family-gathering")}><Users />Family Gathering Garut<ArrowRight /></Button>
+            <Button asChild className="wed-sticker eo-btn-shine rounded-full bg-brand-sky px-5 text-brand-navy hover:bg-brand-sky/90"><Link href="/family-gathering"><Users />Family Gathering Garut<ArrowRight /></Link></Button>
           </div>
         </div>
         <div className="relative -mt-2">
@@ -166,7 +166,12 @@ export default function TourTravelPage() {
         </form>
       </section>
 
-      <FamilyGatheringGarut />
+      <section className="mx-auto max-w-5xl px-6 pt-4">
+        <div className="flex flex-col gap-4 rounded-3xl border-2 border-dashed border-brand/25 bg-brand-sky/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="min-w-0"><p className="text-xs font-bold tracking-wide text-primary">{familyGathering.label}</p><h2 className="mt-1 text-xl font-bold text-brand-navy">{familyGathering.judul}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">Pilih sendiri tujuan wisata Garut untuk keluarga besar, kantor, atau komunitas.</p></div>
+          <Button asChild size="lg" className="shrink-0 rounded-full"><Link href="/family-gathering"><Users />Lihat paketnya<ArrowRight /></Link></Button>
+        </div>
+      </section>
 
       <section id="travel-inspirasi" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-12">
         <Reveal><SectionHead eyebrow={content.inspirationLabel} title={content.inspirationTitle} note="pilih ceritamu" /></Reveal>
