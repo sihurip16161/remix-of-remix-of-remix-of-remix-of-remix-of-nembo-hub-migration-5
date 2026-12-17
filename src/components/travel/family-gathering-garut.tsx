@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import type React from "react";
-import { ArrowRight, BedDouble, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Sparkles, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
 import coverUrl from "@/assets/family-gathering-garut.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ const ikonKota: Record<FgKota["id"], LucideIcon> = { garut: Mountain, bandung: B
 const caraKerja = [
   { icon: MapPin, judul: "Pilih kota & tujuan", ket: "Pilih kota di atas, lalu ketuk tempat yang mau dikunjungi." },
   { icon: Send, judul: "Kirim ke WhatsApp", ket: "Pilihanmu tersusun rapi dalam satu pesan." },
-  { icon: Sparkles, judul: "Nempo yang menyusun", ket: "Rute, jadwal, dan penawaran dikirim balik." },
+  { icon: Route, judul: "Nempo yang menyusun", ket: "Rute, jadwal, dan penawaran dikirim balik." },
 ];
 const Langkah = ({ n, children }: { n: number; children: React.ReactNode }) => (
   <span className="flex items-center gap-3 text-xl font-bold text-brand-navy"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-navy text-base text-primary-foreground">{n}</span><span className="min-w-0">{children}</span></span>
