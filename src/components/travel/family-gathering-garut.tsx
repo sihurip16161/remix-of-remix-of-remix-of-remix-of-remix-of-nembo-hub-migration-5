@@ -6,7 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { familyGathering as fg, waFamilyGatheringUrl, type FgDurasi } from "@/data/family-gathering-garut";
 
-const inputClass = "min-h-12 min-w-0 w-full rounded-md border border-input bg-background px-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+// Satu ukuran untuk semua kolom: tinggi 48px, lebar penuh, dan kolom tanggal mengikuti lebar kolom di iPhone.
+const inputClass = "block h-12 min-w-0 w-full max-w-full rounded-md border border-input bg-background px-3 text-left text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+const dateClass = `${inputClass} appearance-none`;
+const areaClass = "block min-h-24 min-w-0 w-full max-w-full rounded-md border border-input bg-background p-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+const labelClass = "mb-2 block text-sm font-semibold leading-5";
 const chip = (on: boolean) => `flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition ${on ? "border-primary bg-primary/10" : "border-border bg-background hover:border-brand/40"}`;
 const box = (on: boolean) => `mt-0.5 grid size-4 shrink-0 place-items-center rounded border ${on ? "border-primary bg-primary text-primary-foreground" : "border-input"}`;
 const toggle = (list: string[], name: string) => (list.includes(name) ? list.filter((x) => x !== name) : [...list, name]);
@@ -35,7 +39,7 @@ export function FamilyGatheringGarut() {
       <div className="mx-auto max-w-6xl">
         <Reveal delay={80}>
           <div className="grid overflow-hidden rounded-3xl border-2 border-dashed border-border bg-card md:grid-cols-2">
-            <img src={coverUrl} alt="Keluarga besar berkumpul di tepi Situ Bagendit, Garut" className="aspect-[16/9] h-full w-full object-cover" fetchPriority="high" width={1280} height={720} />
+            <img src={coverUrl} alt="Rombongan keluarga berfoto di atas jeep dengan latar pegunungan Garut" className="aspect-[4/3] h-full w-full object-cover" fetchPriority="high" width={1280} height={960} />
             <div className="p-5 sm:p-6">
               <h3 className="font-semibold">Fasilitas paket</h3>
               <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
@@ -79,7 +83,7 @@ export function FamilyGatheringGarut() {
               <span>{tujuan.length ? `${tujuan.length} tujuan dipilih` : "Belum ada tujuan dipilih. Boleh dikosongkan kalau mau minta rekomendasi."}</span>
               {tujuan.length > 0 && <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={() => setTujuan([])}>Hapus semua</button>}
             </p>
-            <div className="mt-4"><label htmlFor="fg-lain" className="mb-2 block text-sm font-semibold">Tujuan lain (opsional)</label><input id="fg-lain" maxLength={200} className={inputClass} placeholder="Misal: Pantai Santolo, Kampung Naga" value={tujuanLain} onChange={(e) => setTujuanLain(e.target.value)} /></div>
+            <div className="mt-4"><label htmlFor="fg-lain" className={labelClass}>Tujuan lain (opsional)</label><input id="fg-lain" maxLength={200} className={inputClass} placeholder="Misal: Pantai Santolo, Kampung Naga" value={tujuanLain} onChange={(e) => setTujuanLain(e.target.value)} /></div>
           </fieldset>
 
           <fieldset className="mt-7">
@@ -107,13 +111,13 @@ export function FamilyGatheringGarut() {
 
             <div>
               <h3 className="text-xl font-bold text-brand-navy">4. Data rombongan</h3>
-              <div className="mt-3 grid gap-4 sm:grid-cols-2">
-                <div className="min-w-0"><label htmlFor="fg-nama" className="mb-2 block text-sm font-semibold">Nama pemesan</label><input id="fg-nama" required maxLength={80} className={inputClass} placeholder="Nama kamu" value={nama} onChange={(e) => setNama(e.target.value)} /></div>
-                <div className="min-w-0"><label htmlFor="fg-peserta" className="mb-2 block text-sm font-semibold">Jumlah peserta</label><input id="fg-peserta" type="number" inputMode="numeric" min={2} max={1000} required className={inputClass} placeholder="Misal: 30" value={peserta} onChange={(e) => setPeserta(e.target.value)} /></div>
-                <div className="min-w-0"><label htmlFor="fg-tanggal" className="mb-2 block text-sm font-semibold">Rencana tanggal (opsional)</label><input id="fg-tanggal" type="date" className={inputClass} value={tanggal} onChange={(e) => setTanggal(e.target.value)} /></div>
-                <div className="min-w-0"><label htmlFor="fg-jemput" className="mb-2 block text-sm font-semibold">Titik jemput (opsional)</label><input id="fg-jemput" maxLength={120} className={inputClass} placeholder="Misal: Bandung" value={jemput} onChange={(e) => setJemput(e.target.value)} /></div>
+              <div className="mt-3 grid items-end gap-4 sm:grid-cols-2">
+                <div className="min-w-0"><label htmlFor="fg-nama" className={labelClass}>Nama pemesan</label><input id="fg-nama" required maxLength={80} className={inputClass} placeholder="Nama kamu" value={nama} onChange={(e) => setNama(e.target.value)} /></div>
+                <div className="min-w-0"><label htmlFor="fg-peserta" className={labelClass}>Jumlah peserta</label><input id="fg-peserta" type="number" inputMode="numeric" min={2} max={1000} required className={inputClass} placeholder="Misal: 30" value={peserta} onChange={(e) => setPeserta(e.target.value)} /></div>
+                <div className="min-w-0"><label htmlFor="fg-tanggal" className={labelClass}>Rencana tanggal (opsional)</label><input id="fg-tanggal" type="date" className={dateClass} value={tanggal} onChange={(e) => setTanggal(e.target.value)} /></div>
+                <div className="min-w-0"><label htmlFor="fg-jemput" className={labelClass}>Titik jemput (opsional)</label><input id="fg-jemput" maxLength={120} className={inputClass} placeholder="Misal: Bandung" value={jemput} onChange={(e) => setJemput(e.target.value)} /></div>
               </div>
-              <div className="mt-4"><label htmlFor="fg-catatan" className="mb-2 block text-sm font-semibold">Catatan (opsional)</label><textarea id="fg-catatan" rows={2} maxLength={1000} className="w-full rounded-md border border-input bg-background p-3 text-base text-foreground" placeholder="Ada lansia atau balita, menu makan, kebutuhan khusus…" value={catatan} onChange={(e) => setCatatan(e.target.value)} /></div>
+              <div className="mt-4"><label htmlFor="fg-catatan" className={labelClass}>Catatan (opsional)</label><textarea id="fg-catatan" rows={2} maxLength={1000} className={areaClass} placeholder="Ada lansia atau balita, menu makan, kebutuhan khusus…" value={catatan} onChange={(e) => setCatatan(e.target.value)} /></div>
               <Button type="submit" size="lg" className="mt-5 w-full"><MessageCircle />Kirim pilihan ke WhatsApp<ArrowRight /></Button>
               <p className="mt-3 text-xs leading-5 text-muted-foreground">{fg.hargaNote}</p>
             </div>

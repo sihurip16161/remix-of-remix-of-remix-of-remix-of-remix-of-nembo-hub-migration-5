@@ -31,7 +31,11 @@ const marqueeItems = ["Wisata Jeep Garut", "Family Gathering Garut", "Outing Kan
 const photos = [landscapeUrl, coastUrl, friendsUrl];
 const tripPhotos = [jeepSunriseUrl, jeepLavaUrl, jeepPinesUrl, jeepCurugUrl, jeepSituUrl, jeepCikurayUrl];
 const bonusIcons: Record<string, typeof Compass> = { "dokumentasi-digital": Link2, "live-report": Clapperboard };
-const inputClass = "min-h-12 min-w-0 w-full rounded-md border border-input bg-background px-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+// Satu ukuran untuk semua kolom: tinggi 48px, lebar penuh, dan kolom tanggal mengikuti lebar kolom di iPhone.
+const inputClass = "block h-12 min-w-0 w-full max-w-full rounded-md border border-input bg-background px-3 text-left text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+const dateClass = `${inputClass} appearance-none`;
+const areaClass = "block min-h-24 min-w-0 w-full max-w-full rounded-md border border-input bg-background p-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+const labelClass = "mb-2 block text-sm font-semibold leading-5";
 
 export default function TourTravelPage() {
   const [service, setService] = useState(tourTravel.services[0]?.title ?? "");
@@ -147,18 +151,18 @@ export default function TourTravelPage() {
         <form id="booking-jeep" aria-label="Booking Wisata Jeep" className="mt-6 scroll-mt-24 rounded-3xl border-2 border-dashed border-primary/40 bg-card p-5 sm:p-6" data-no-deer onSubmit={event => { event.preventDefault(); window.open(jeepBookingWaUrl({ name: bName, trip: bTrip, date: bDate, people: Number(bPeople), addons: bAddons, notes: bNotes }, NEMPO_CONSULT_URL), "_blank", "noopener,noreferrer"); }}>
           <h3 className="text-xl font-bold text-brand-navy">Booking Wisata Jeep</h3>
           <p className="mt-1 text-sm text-muted-foreground">Isi formulir, lalu pesanan terkirim ke WhatsApp NEMPO untuk konfirmasi jadwal.</p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="min-w-0"><label htmlFor="jeep-name" className="mb-2 block text-sm font-semibold">Nama pemesan</label><input id="jeep-name" required maxLength={80} className={inputClass} placeholder="Nama kamu" value={bName} onChange={e => setBName(e.target.value)} /></div>
-            <div className="min-w-0"><label htmlFor="jeep-trip" className="mb-2 block text-sm font-semibold">Rute</label><select id="jeep-trip" className={inputClass} value={bTrip} onChange={e => setBTrip(e.target.value)}>{jeepGarut.trips.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}</select></div>
-            <div className="min-w-0"><label htmlFor="jeep-date" className="mb-2 block text-sm font-semibold">Tanggal</label><input id="jeep-date" type="date" required className={inputClass} value={bDate} onChange={e => setBDate(e.target.value)} /></div>
-            <div className="min-w-0"><label htmlFor="jeep-people" className="mb-2 block text-sm font-semibold">Jumlah peserta</label><input id="jeep-people" type="number" min={3} max={500} required className={inputClass} value={bPeople} onChange={e => setBPeople(e.target.value)} /></div>
+          <div className="mt-5 grid items-end gap-4 sm:grid-cols-2">
+            <div className="min-w-0"><label htmlFor="jeep-name" className={labelClass}>Nama pemesan</label><input id="jeep-name" required maxLength={80} className={inputClass} placeholder="Nama kamu" value={bName} onChange={e => setBName(e.target.value)} /></div>
+            <div className="min-w-0"><label htmlFor="jeep-trip" className={labelClass}>Rute</label><select id="jeep-trip" className={inputClass} value={bTrip} onChange={e => setBTrip(e.target.value)}>{jeepGarut.trips.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}</select></div>
+            <div className="min-w-0"><label htmlFor="jeep-date" className={labelClass}>Tanggal</label><input id="jeep-date" type="date" required className={dateClass} value={bDate} onChange={e => setBDate(e.target.value)} /></div>
+            <div className="min-w-0"><label htmlFor="jeep-people" className={labelClass}>Jumlah peserta</label><input id="jeep-people" type="number" min={3} max={500} required className={inputClass} value={bPeople} onChange={e => setBPeople(e.target.value)} /></div>
           </div>
           <fieldset className="mt-4"><legend className="mb-1 text-sm font-semibold">Tambahan (opsional)</legend>
             <p className="mb-2 text-xs leading-5 text-muted-foreground">Ketuk untuk memilih — boleh lebih dari satu, boleh tidak sama sekali.</p>
             <div className="grid gap-2 sm:grid-cols-2">{jeepGarut.addons.map(a => { const on = bAddons.includes(a.name); return <button type="button" key={a.name} aria-pressed={on} onClick={() => toggleAddon(a.name)} className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition ${on ? "border-primary bg-primary/10" : "border-border bg-background hover:border-brand/40"}`}><span className={`grid size-5 shrink-0 place-items-center rounded-full border ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground"}`}>{on ? <Check className="size-3" strokeWidth={3} /> : <Plus className="size-3" strokeWidth={2.5} />}</span><span className="min-w-0 flex-1"><span className="block font-semibold">{a.name}</span><span className="block text-[11px] leading-4 text-muted-foreground">{a.note}</span></span></button>; })}</div>
             <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground"><span>{bAddons.length ? `${bAddons.length} tambahan dipilih` : "Belum ada tambahan dipilih"}</span>{bAddons.length > 0 && <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={() => setBAddons([])}>Hapus semua</button>}</p>
           </fieldset>
-          <div className="mt-4"><label htmlFor="jeep-notes" className="mb-2 block text-sm font-semibold">Catatan (opsional)</label><textarea id="jeep-notes" rows={2} maxLength={1000} className="w-full rounded-md border border-input bg-background p-3 text-base text-foreground" placeholder="Titik jemput, jam, kebutuhan khusus…" value={bNotes} onChange={e => setBNotes(e.target.value)} /></div>
+          <div className="mt-4"><label htmlFor="jeep-notes" className={labelClass}>Catatan (opsional)</label><textarea id="jeep-notes" rows={2} maxLength={1000} className={areaClass} placeholder="Titik jemput, jam, kebutuhan khusus…" value={bNotes} onChange={e => setBNotes(e.target.value)} /></div>
           <div className="mt-5 grid gap-3 sm:flex sm:items-center sm:justify-between">
             <p className="text-sm">Perkiraan total: <span className="text-lg font-bold text-primary">{formatRupiah(bTotal)}</span></p>
             <Button type="submit" size="lg"><MessageCircle />Booking via WhatsApp<ArrowRight /></Button>
@@ -243,13 +247,13 @@ export default function TourTravelPage() {
             <p className="mt-5 flex items-center gap-2 text-sm font-medium text-primary"><MessageCircle className="size-4 shrink-0" />{content.formNote}</p>
           </div>
           <form data-no-deer className="travel-consult-form min-w-0 space-y-4" onSubmit={event => { event.preventDefault(); window.open(tourTravelConsultUrl(service, destination, participants, date, notes), "_blank", "noopener,noreferrer"); }}>
-            <div><label htmlFor="travel-service" className="mb-2 block text-sm font-semibold">Jenis perjalanan</label><select id="travel-service" className={inputClass} value={service} onChange={event => setService(event.target.value)}>{tourTravel.services.map((item, index) => <option key={index}>{item.title}</option>)}</select></div>
-            <div><label htmlFor="travel-destination" className="mb-2 block text-sm font-semibold">Tujuan perjalanan</label><input id="travel-destination" className={inputClass} placeholder="Tujuan pilihanmu atau masih ingin diskusi" value={destination} maxLength={150} onChange={event => setDestination(event.target.value)} /></div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="min-w-0"><label htmlFor="travel-participants" className="mb-2 block text-sm font-semibold">Perkiraan peserta</label><input id="travel-participants" className={inputClass} placeholder="Misal: 20 orang" value={participants} maxLength={80} onChange={event => setParticipants(event.target.value)} /></div>
-              <div className="min-w-0"><label htmlFor="travel-date" className="mb-2 block text-sm font-semibold">Rencana tanggal (opsional)</label><input id="travel-date" type="date" className={inputClass} value={date} onChange={event => setDate(event.target.value)} /></div>
+            <div><label htmlFor="travel-service" className={labelClass}>Jenis perjalanan</label><select id="travel-service" className={inputClass} value={service} onChange={event => setService(event.target.value)}>{tourTravel.services.map((item, index) => <option key={index}>{item.title}</option>)}</select></div>
+            <div><label htmlFor="travel-destination" className={labelClass}>Tujuan perjalanan</label><input id="travel-destination" className={inputClass} placeholder="Misal: Pantai Santolo" value={destination} maxLength={150} onChange={event => setDestination(event.target.value)} /></div>
+            <div className="grid items-end gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+              <div className="min-w-0"><label htmlFor="travel-participants" className={labelClass}>Perkiraan peserta</label><input id="travel-participants" className={inputClass} placeholder="Misal: 20 orang" value={participants} maxLength={80} onChange={event => setParticipants(event.target.value)} /></div>
+              <div className="min-w-0"><label htmlFor="travel-date" className={labelClass}>Rencana tanggal (opsional)</label><input id="travel-date" type="date" className={dateClass} value={date} onChange={event => setDate(event.target.value)} /></div>
             </div>
-            <div><label htmlFor="travel-notes" className="mb-2 block text-sm font-semibold">Catatan (opsional)</label><textarea id="travel-notes" className="w-full rounded-md border border-input bg-background p-3 text-base text-foreground focus-visible:outline-primary" placeholder="Kebutuhan kegiatan, titik berangkat, atau anggaran…" rows={3} maxLength={2000} value={notes} onChange={event => setNotes(event.target.value)} /></div>
+            <div><label htmlFor="travel-notes" className={labelClass}>Catatan (opsional)</label><textarea id="travel-notes" className={areaClass} placeholder="Kebutuhan kegiatan, titik berangkat, atau anggaran…" rows={3} maxLength={2000} value={notes} onChange={event => setNotes(event.target.value)} /></div>
             <Button type="submit" size="lg" className="w-full"><MessageCircle />{tourTravel.button}<ArrowRight /></Button>
             <p className="text-xs leading-5 text-muted-foreground">{tourTravel.note}</p>
           </form>
