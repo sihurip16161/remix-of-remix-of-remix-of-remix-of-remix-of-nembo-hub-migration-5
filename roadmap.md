@@ -219,4 +219,6 @@
 - [x] 17 Des 2026: Formulir Pesanan: kolom nomor induk pelajar/mahasiswa dihapus (halaman + pesan WhatsApp).
 - [x] 18 Des 2026: Paket Family Gathering Garut City Tour dengan pilihan tujuan, dikirim ke WhatsApp; menu dan halaman sendiri (/family-gathering) di kotak menu beranda.
 - [x] 18 Des 2026: Kolom data rombongan (Family Gathering) dan kolom formulir di Tour and Travel dibuat presisi di semua layar.
-- [ ] 18 Des 2026: Family Gathering: pelanggan memilih kota (Garut, Bandung, Bogor), tujuan mengikuti kota.
+- [x] 18 Des 2026: Family Gathering: pelanggan memilih kota (Garut, Bandung, Bogor), tujuan mengikuti kota.
+- [x] 18 Des 2026: Halaman Family Gathering dipercantik (pembuka, langkah, fasilitas, tiket rencana).
+- [x] 18 Des 2026: Family Gathering: pilih kota langsung di bagian paling atas halaman seperti aplikasi travel (kotak cari).
