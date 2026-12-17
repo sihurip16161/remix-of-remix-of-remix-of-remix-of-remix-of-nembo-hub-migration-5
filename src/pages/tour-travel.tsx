@@ -16,6 +16,7 @@ import { ClipboardList, Lock } from "lucide-react";
 import { Burst, Reveal, Ring, SectionHead, StickerIcon, eoIconCss, hand } from "@/components/eo-style";
 import { Layout } from "@/components/layout";
 import { TravelDeerCar } from "@/components/travel/travel-deer-car";
+import { FamilyGatheringGarut } from "@/components/travel/family-gathering-garut";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { jeepGarut, jeepSellPrice, formatRupiah, jeepBookingEstimate, jeepBookingWaUrl, jeepTripFromSlug } from "@/data/jeep-garut";
@@ -26,7 +27,7 @@ const icons = [Compass, Users, MapPinned, Route];
 const colors = ["#6366F1", "#0EA5E9", "#DB2777", "#14B8A6"];
 const stepIcons = [MessageCircle, ClipboardList, Route, Clapperboard];
 const promises = [{ icon: Route, title: "Trip sesuai kamu", note: "Rute fleksibel" }, { icon: Users, title: "Seru bareng tim", note: "Keluarga & gathering" }, { icon: Clapperboard, title: "Cerita ikut pulang", note: "Bonus dokumentasi" }];
-const marqueeItems = ["Wisata Jeep Garut", "Outing Kantor", "Family Trip", "Gathering Komunitas", "Study Tour", "Garut • Jawa Barat"];
+const marqueeItems = ["Wisata Jeep Garut", "Family Gathering Garut", "Outing Kantor", "Family Trip", "Gathering Komunitas", "Study Tour", "Garut • Jawa Barat"];
 const photos = [landscapeUrl, coastUrl, friendsUrl];
 const tripPhotos = [jeepSunriseUrl, jeepLavaUrl, jeepPinesUrl, jeepCurugUrl, jeepSituUrl, jeepCikurayUrl];
 const bonusIcons: Record<string, typeof Compass> = { "dokumentasi-digital": Link2, "live-report": Clapperboard };
@@ -76,6 +77,7 @@ export default function TourTravelPage() {
           <div className="eo-hero mt-4 flex flex-wrap items-center justify-center gap-2.5" style={{ animationDelay: "200ms" }}>
             <Button className="wed-sticker eo-btn-shine rounded-full bg-card px-5 text-brand hover:bg-card/90" onClick={() => consult(service)}>{content.heroButton}<ArrowUpRight /></Button>
             <Button className="wed-sticker eo-btn-shine rounded-full bg-primary px-5 text-primary-foreground hover:bg-primary/90" onClick={() => scrollTo("booking-jeep")}><MessageCircle />Booking Jeep<ArrowRight /></Button>
+            <Button className="wed-sticker eo-btn-shine rounded-full bg-brand-sky px-5 text-brand-navy hover:bg-brand-sky/90" onClick={() => scrollTo("family-gathering")}><Users />Family Gathering Garut<ArrowRight /></Button>
           </div>
         </div>
         <div className="relative -mt-2">
@@ -163,6 +165,8 @@ export default function TourTravelPage() {
           </div>
         </form>
       </section>
+
+      <FamilyGatheringGarut />
 
       <section id="travel-inspirasi" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-12">
         <Reveal><SectionHead eyebrow={content.inspirationLabel} title={content.inspirationTitle} note="pilih ceritamu" /></Reveal>
