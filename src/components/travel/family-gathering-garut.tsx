@@ -1,6 +1,6 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
-import { ArrowRight, BedDouble, ChevronLeft, ChevronRight, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, ChevronLeft, ChevronRight, Pause, Play, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
 import coverUrl from "@/assets/family-gathering-garut.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
@@ -39,7 +39,25 @@ export function FamilyGatheringGarut() {
   const [tujuanLain, setTujuanLain] = useState("");
   const [catatan, setCatatan] = useState("");
   const rel = useRef<HTMLUListElement>(null);
-  const geser = (arah: 1 | -1) => rel.current?.scrollBy({ left: arah * rel.current.clientWidth * 0.8, behavior: "smooth" });
+  const [jalan, setJalan] = useState(false);
+  const disentuh = useRef(0);
+  const sentuh = () => { disentuh.current = Date.now(); };
+  const geser = (arah: 1 | -1) => { sentuh(); rel.current?.scrollBy({ left: arah * rel.current.clientWidth * 0.8, behavior: "smooth" }); };
+  // Mulai berjalan setelah halaman tampil, kecuali pengunjung meminta gerakan dikurangi.
+  useEffect(() => { setJalan(!window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
+  // Maju satu kartu tiap 3 detik dan kembali ke awal di ujung; berhenti sebentar selagi pengunjung menggeser sendiri.
+  useEffect(() => {
+    if (!jalan) return;
+    const id = setInterval(() => {
+      const el = rel.current;
+      if (!el || Date.now() - disentuh.current < 5000) return;
+      const kartu = el.firstElementChild as HTMLElement | null;
+      const langkah = (kartu?.offsetWidth ?? 160) + 12;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) el.scrollTo({ left: 0, behavior: "smooth" });
+      else el.scrollBy({ left: langkah, behavior: "smooth" });
+    }, 3000);
+    return () => clearInterval(id);
+  }, [jalan]);
   const kota = fgKota(kotaId);
   // Ganti kota: pilihan tujuan dan kegiatan kota sebelumnya dikosongkan.
   const gantiKota = (id: FgKota["id"]) => { if (id === kotaId) return; setKotaId(id); setTujuan([]); setKegiatan([]); };
@@ -113,14 +131,15 @@ export function FamilyGatheringGarut() {
             <div className="flex items-end justify-between gap-3">
               <div className="min-w-0">
                 <h2 className="text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">Semua sudah diurus</h2>
-                <p className="mt-1 text-sm text-muted-foreground">Rombongan tinggal datang dan menikmati perjalanannya. Geser untuk melihat semuanya.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Rombongan tinggal datang dan menikmati perjalanannya.</p>
               </div>
-              <div className="hidden shrink-0 gap-2 sm:flex">
-                <button type="button" aria-label="Fasilitas sebelumnya" onClick={() => geser(-1)} className="grid size-10 place-items-center rounded-full border border-border bg-card text-brand-navy transition hover:bg-secondary"><ChevronLeft className="size-5" /></button>
-                <button type="button" aria-label="Fasilitas berikutnya" onClick={() => geser(1)} className="grid size-10 place-items-center rounded-full border border-border bg-card text-brand-navy transition hover:bg-secondary"><ChevronRight className="size-5" /></button>
+              <div className="flex shrink-0 gap-2">
+                <button type="button" aria-label={jalan ? "Hentikan slider fasilitas" : "Jalankan slider fasilitas"} onClick={() => setJalan((j) => !j)} className="grid size-10 place-items-center rounded-full border border-border bg-card text-brand-navy transition hover:bg-secondary">{jalan ? <Pause className="size-4" /> : <Play className="size-4" />}</button>
+                <button type="button" aria-label="Fasilitas sebelumnya" onClick={() => geser(-1)} className="hidden size-10 place-items-center rounded-full border border-border bg-card text-brand-navy transition hover:bg-secondary sm:grid"><ChevronLeft className="size-5" /></button>
+                <button type="button" aria-label="Fasilitas berikutnya" onClick={() => geser(1)} className="hidden size-10 place-items-center rounded-full border border-border bg-card text-brand-navy transition hover:bg-secondary sm:grid"><ChevronRight className="size-5" /></button>
               </div>
             </div>
-            <ul ref={rel} aria-label="Fasilitas paket" className="scrollbar-hide -mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8">
+            <ul ref={rel} aria-label="Fasilitas paket" onPointerDown={sentuh} onTouchMove={sentuh} onWheel={sentuh} className="scrollbar-hide -mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8">
               {fg.fasilitas.map((f, i) => { const Ikon = ikonFasilitas[i] ?? Check; return (
                 <li key={f} className="flex w-40 shrink-0 snap-start flex-col gap-2 rounded-2xl border border-border bg-card p-3.5 text-sm leading-5 sm:w-48">
                   <span className="grid size-9 place-items-center rounded-lg bg-primary/10 text-primary"><Ikon className="size-5" /></span>{f}

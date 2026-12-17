@@ -222,4 +222,4 @@
 - [x] 18 Des 2026: Family Gathering: pelanggan memilih kota (Garut, Bandung, Bogor), tujuan mengikuti kota.
 - [x] 18 Des 2026: Halaman Family Gathering dipercantik (pembuka, langkah, fasilitas, tiket rencana).
 - [x] 18 Des 2026: Family Gathering: pilih kota langsung di bagian paling atas halaman seperti aplikasi travel (kotak cari).
-- [x] 18 Des 2026: Family Gathering: bagian "Semua sudah diurus" jadi slider geser ke samping.
+- [x] 18 Des 2026: Family Gathering: bagian "Semua sudah diurus" jadi slider geser ke samping, berjalan otomatis dan bisa disentuh.
