@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   GGS_KATEGORI,
+  GGS_PROMO_SYARAT,
   hargaNormalGgs,
   hargaPromoGgs,
   hargaPromoGgsTeks,
@@ -40,7 +41,7 @@ describe("promo GGS Beauty", () => {
     const hair = GGS_KATEGORI.find((x) => x.id === "hair")?.kelompok.flatMap((k) => k.items) ?? [];
     expect(hair).toHaveLength(15);
     expect(hair.every((t) => !t.promo)).toBe(true);
-    expect(hargaPromoGgsTeks(cari("paket-anak", "Potong rambut").t)).toBeNull();
+    expect(hargaPromoGgsTeks(cari("anak", "Potong rambut").t)).toBeNull();
     expect(hargaPromoGgsTeks(cari("barber-styling", "Paket G (Ganteng)").t)).toBeNull();
   });
 
@@ -74,7 +75,7 @@ describe("promo GGS Beauty", () => {
 
   it("memisahkan kategori cowok (Barber) dan cewek (Beauty)", () => {
     expect(kategoriStudioGgs("barber").map((k) => k.id)).toEqual(["barber-cut", "barber-styling"]);
-    expect(kategoriStudioGgs("beauty").map((k) => k.id)).toEqual(["nail", "hair", "colour", "treatment", "massage", "body", "paket-anak"]);
+    expect(kategoriStudioGgs("beauty").map((k) => k.id)).toEqual(["nail", "hair", "colour", "treatment", "massage", "body", "paket", "anak"]);
   });
 
   it("meminta nomor induk hanya dari pelajar dan mahasiswa", () => {
@@ -167,5 +168,16 @@ describe("susunan tab cewek GGS", () => {
   });
   it("menaruh creambath di tab Hair Treatment", () => {
     expect(judul("treatment")).toEqual(["Hair Treatment", "Creambath", "Keratin Treatment", "Keratin Smoothing"]);
+  });
+});
+
+describe("Bundling Package dan treatment anak GGS", () => {
+  const judul = (id: string) => GGS_KATEGORI.find((k) => k.id === id)?.kelompok.map((k) => k.judul);
+  it("berada di tab terpisah", () => {
+    expect(judul("paket")).toEqual(["Bundling Package"]);
+    expect(judul("anak")).toEqual(["Khusus Treatment Anak"]);
+  });
+  it("syarat promo tidak menyebut bayar di muka", () => {
+    expect(GGS_PROMO_SYARAT.join(" ").toLowerCase()).not.toMatch(/bayar|di ?muka/);
   });
 });

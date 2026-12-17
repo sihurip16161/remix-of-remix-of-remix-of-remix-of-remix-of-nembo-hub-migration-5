@@ -7,7 +7,7 @@ export const GGS_PROMO_DISKON_PERSEN = 30;
 export const GGS_PROMO_HARI_TERAKHIR = 20261231;
 export const GGS_PROMO_BERLAKU_SAMPAI = "31 Desember 2026";
 export const GGS_PROMO_PERIODE = "14 – 31 Desember 2026";
-export const GGS_PROMO_SYARAT = ["Wajib reservasi dan bayar penuh di muka", "Tidak bisa dadakan"];
+export const GGS_PROMO_SYARAT = ["Wajib reservasi", "Tidak bisa dadakan"];
 
 /** Kontak kedua studio GGS, seperti tertulis di poster promo. Pesanan dikirim ke nomor studionya. */
 export const GGS_STUDIO = [
@@ -210,8 +210,8 @@ export const GGS_KATEGORI: GgsKategori[] = [
     ],
   },
   {
-    id: "paket-anak",
-    label: "Paket & Anak",
+    id: "paket",
+    label: "Bundling Package",
     kelompok: [
       {
         judul: "Bundling Package",
@@ -226,6 +226,12 @@ export const GGS_KATEGORI: GgsKategori[] = [
           n("Body massage + bekam", 170000),
         ],
       },
+    ],
+  },
+  {
+    id: "anak",
+    label: "Treatment Anak",
+    kelompok: [
       {
         judul: "Khusus Treatment Anak",
         items: [n("Potong rambut", 70000), p("Nail art", 50000), p("Creambath", 80000), p("Treatment kutu (1–5 tahun)", 175000)],

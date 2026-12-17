@@ -214,3 +214,5 @@
 - [x] 16 Des 2026: Menu Client Access diganti menjadi Promo (membuka halaman promo GGS).
 - [x] 16 Des 2026: Promo GGS dimasukkan ke notifikasi (hanya selama promo berlaku).
 - [x] 17 Des 2026: Menu Promo membuka halaman pilihan brand mitra (penjelasan brand) sebelum halaman promonya.
+- [x] 17 Des 2026: Halaman GGS: hapus kata-kata "bayar penuh di muka".
+- [x] 17 Des 2026: Halaman GGS: pisahkan Bundling Package dari treatment anak (tab sendiri-sendiri).
