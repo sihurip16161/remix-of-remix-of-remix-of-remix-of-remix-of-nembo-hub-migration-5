@@ -78,18 +78,19 @@ describe("promo GGS Beauty", () => {
     expect(kategoriStudioGgs("beauty").map((k) => k.id)).toEqual(["nail", "hair", "colour", "treatment", "massage", "body", "paket", "anak"]);
   });
 
-  it("meminta nomor induk hanya dari pelajar dan mahasiswa", () => {
+  it("tidak meminta nomor induk pelajar atau mahasiswa", () => {
     const { t, kelompok } = cari("body", "Waxing kaki");
     const dasar = { nama: "Sinta", whatsapp: "081234567890", jenisKelamin: "Perempuan", tanggal: "2026-12-20", jam: "14:00" } as const;
-    expect(pesanPromoGgs(t, kelompok, "beauty", { ...dasar, status: "Pelajar", nomorInduk: "0098765432" })).toContain("Status: Pelajar\nNomor Induk Pelajar: 0098765432\n");
-    const umum = pesanPromoGgs(t, kelompok, "beauty", { ...dasar, status: "Umum", nomorInduk: "123" });
-    expect(umum).toContain("Status: Umum\nTanggal:");
-    expect(umum).not.toContain("Nomor Induk");
+    for (const status of ["Pelajar", "Mahasiswa"] as const) {
+      const pesan = pesanPromoGgs(t, kelompok, "beauty", { ...dasar, status });
+      expect(pesan).toContain(`Status: ${status}\nTanggal:`);
+      expect(pesan).not.toMatch(/Nomor Induk|Nomor Identitas/);
+    }
   });
 
   it("menyusun pesan WhatsApp dalam urutan baku, satu data per baris", () => {
     const { t, kelompok } = cari("body", "Waxing kaki");
-    expect(pesanPromoGgs(t, kelompok, "beauty", { nama: "  Sinta  Dewi ", whatsapp: " 0812 3456  7890 ", jenisKelamin: "Perempuan", status: "Mahasiswa", nomorInduk: " 2210 1234 ", tanggal: "2026-12-20", jam: "14:00", catatan: "Datang\nberdua" })).toBe(
+    expect(pesanPromoGgs(t, kelompok, "beauty", { nama: "  Sinta  Dewi ", whatsapp: " 0812 3456  7890 ", jenisKelamin: "Perempuan", status: "Mahasiswa", tanggal: "2026-12-20", jam: "14:00", catatan: "Datang\nberdua" })).toBe(
       [
         "*RESERVASI GGS BEAUTY*",
         "Halo GGS Beauty, saya ingin reservasi dengan promo dari Nempo.id.",
@@ -99,7 +100,6 @@ describe("promo GGS Beauty", () => {
         "No. WhatsApp: 0812 3456 7890",
         "Jenis kelamin: Perempuan",
         "Status: Mahasiswa",
-        "Nomor Identitas Mahasiswa: 2210 1234",
         "Tanggal: Minggu, 20 Desember 2026",
         "Jam: 14.00 WIB",
         "Keterangan lain: Datang berdua",

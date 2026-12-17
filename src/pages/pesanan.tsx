@@ -17,7 +17,6 @@ import {
   hargaPromoGgsTeks,
   itemPesananGgs,
   jamGgs,
-  labelNomorIndukGgs,
   tanggalGgs,
   promoGgsAktif,
   waKeranjangGgsUrl,
@@ -36,8 +35,6 @@ export default function PesananPage() {
   const [whatsapp, setWhatsapp] = useState("");
   const [jenisKelamin, setJenisKelamin] = useState<GgsPesanan["jenisKelamin"] | "">("");
   const [status, setStatus] = useState<GgsPesanan["status"] | "">("");
-  const [nomorInduk, setNomorInduk] = useState("");
-  const labelInduk = labelNomorIndukGgs(status);
   const [tanggal, setTanggal] = useState("");
   const [jam, setJam] = useState("");
   const [catatan, setCatatan] = useState("");
@@ -53,7 +50,7 @@ export default function PesananPage() {
     const studioId = (tombol instanceof HTMLButtonElement ? tombol.value : perStudio[0]?.studio.id) as GgsStudioId | undefined;
     const grup = perStudio.find((g) => g.studio.id === studioId);
     if (!grup || !jenisKelamin || !status) return;
-    window.open(waKeranjangGgsUrl(grup.studio.id, grup.items, { nama, whatsapp, jenisKelamin, status, nomorInduk, tanggal, jam, catatan }), "_blank", "noopener,noreferrer");
+    window.open(waKeranjangGgsUrl(grup.studio.id, grup.items, { nama, whatsapp, jenisKelamin, status, tanggal, jam, catatan }), "_blank", "noopener,noreferrer");
     catatRiwayatGgs({
       id: String(Date.now()),
       waktu: new Date().toISOString(),
@@ -175,12 +172,6 @@ export default function PesananPage() {
                     ))}
                   </div>
                 </fieldset>
-                {labelInduk && (
-                  <label className="ggs-field">
-                    <span className="ggs-form-label">{labelInduk}</span>
-                    <input required value={nomorInduk} onChange={(e) => setNomorInduk(e.target.value)} inputMode="numeric" maxLength={30} className="ggs-input" placeholder={status === "Pelajar" ? "NIS atau NISN" : "NIM"} />
-                  </label>
-                )}
                 <div className="ggs-field-row">
                   <label className="ggs-field">
                     <span className="ggs-form-label">Tanggal</span>

@@ -216,3 +216,4 @@
 - [x] 17 Des 2026: Menu Promo membuka halaman pilihan brand mitra (penjelasan brand) sebelum halaman promonya.
 - [x] 17 Des 2026: Halaman GGS: hapus kata-kata "bayar penuh di muka".
 - [x] 17 Des 2026: Halaman GGS: pisahkan Bundling Package dari treatment anak (tab sendiri-sendiri).
+- [x] 17 Des 2026: Formulir Pesanan: kolom nomor induk pelajar/mahasiswa dihapus (halaman + pesan WhatsApp).

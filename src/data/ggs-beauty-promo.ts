@@ -22,9 +22,6 @@ export const studioKategoriGgs = (kategoriId: string): GgsStudioId => (kategoriI
 /** Isi formulir pesanan; tidak disimpan, hanya dijadikan pesan WhatsApp. */
 export const GGS_JENIS_KELAMIN = ["Perempuan", "Laki-laki"] as const;
 export const GGS_STATUS_PEMESAN = ["Umum", "Pelajar", "Mahasiswa"] as const;
-/** Nama nomor identitas yang diminta untuk satu status; `null` berarti tidak diminta (Umum). */
-export const labelNomorIndukGgs = (status: string): string | null =>
-  status === "Pelajar" ? "Nomor Induk Pelajar" : status === "Mahasiswa" ? "Nomor Identitas Mahasiswa" : null;
 
 export type GgsPesanan = {
   nama: string;
@@ -32,8 +29,6 @@ export type GgsPesanan = {
   whatsapp: string;
   jenisKelamin: (typeof GGS_JENIS_KELAMIN)[number];
   status: (typeof GGS_STATUS_PEMESAN)[number];
-  /** Nomor induk pelajar atau nomor identitas mahasiswa; hanya untuk status Pelajar dan Mahasiswa. */
-  nomorInduk?: string;
   tanggal: string;
   jam: string;
   catatan?: string;
@@ -333,7 +328,6 @@ const bagianPemesan = (f: GgsPesanan) => ({
     `No. WhatsApp: ${rapi(f.whatsapp)}`,
     `Jenis kelamin: ${f.jenisKelamin}`,
     `Status: ${f.status}`,
-    labelNomorIndukGgs(f.status) && `${labelNomorIndukGgs(f.status)}: ${rapi(f.nomorInduk) || "-"}`,
     `Tanggal: ${tanggalGgs(f.tanggal)}`,
     `Jam: ${jamGgs(f.jam)}`,
     `Keterangan lain: ${rapi(f.catatan) || "-"}`,
