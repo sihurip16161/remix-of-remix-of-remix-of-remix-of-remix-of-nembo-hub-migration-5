@@ -1,21 +1,25 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FG_SEMUA_TUJUAN, familyGathering, pesanFamilyGathering, waFamilyGatheringUrl, type FgPesanan } from "./family-gathering-garut";
+import { familyGathering, fgTujuanKota, pesanFamilyGathering, waFamilyGatheringUrl, type FgPesanan } from "./family-gathering-garut";
 import { mainNavItems } from "./main-nav-items";
 
-const dasar: FgPesanan = { nama: " Bu Rina ", durasi: "2h1m", peserta: "40", tanggal: "2027-01-16", jemput: "Bandung", tujuan: [], kegiatan: [], tujuanLain: "", catatan: "" };
+const dasar: FgPesanan = { nama: " Bu Rina ", kota: "garut", durasi: "2h1m", peserta: "40", tanggal: "2027-01-16", jemput: "Bandung", tujuan: [], kegiatan: [], tujuanLain: "", catatan: "" };
 
-describe("paket Family Gathering Garut City Tour", () => {
+describe("paket Family Gathering City Tour", () => {
   it("memberi pilihan tujuan tanpa nama kembar dan dua pilihan durasi", () => {
-    expect(new Set(FG_SEMUA_TUJUAN).size).toBe(FG_SEMUA_TUJUAN.length);
-    expect(FG_SEMUA_TUJUAN.length).toBeGreaterThanOrEqual(8);
+    expect(familyGathering.kota.map((k) => k.nama)).toEqual(["Garut", "Bandung", "Bogor"]);
+    for (const k of familyGathering.kota) {
+      const semua = fgTujuanKota(k.id);
+      expect(new Set(semua).size).toBe(semua.length);
+      expect(semua.length).toBeGreaterThanOrEqual(8);
+    }
     expect(familyGathering.durasi.map((d) => d.label)).toEqual(["1 Hari", "2 Hari 1 Malam"]);
   });
 
   it("menulis tujuan yang dipilih pelanggan ke pesan WhatsApp, urut seperti di halaman", () => {
     const pesan = pesanFamilyGathering({ ...dasar, tujuan: ["Sentra Kulit Sukaregang", "Situ Bagendit", "Bukan di daftar"], kegiatan: ["Malam keakraban"], tujuanLain: "Pantai Santolo" });
     expect(pesan).toContain("*FAMILY GATHERING GARUT CITY TOUR*");
-    expect(pesan).toContain("Nama: Bu Rina\nDurasi: 2 Hari 1 Malam\nJumlah peserta: 40 orang\nTanggal: Sabtu, 16 Januari 2027\nTitik jemput: Bandung");
+    expect(pesan).toContain("Nama: Bu Rina\nKota tujuan: Garut\nDurasi: 2 Hari 1 Malam\nJumlah peserta: 40 orang\nTanggal: Sabtu, 16 Januari 2027\nTitik jemput: Bandung");
     expect(pesan).toContain("*Tujuan Pilihan*\n1. Situ Bagendit\n2. Sentra Kulit Sukaregang\nTujuan lain: Pantai Santolo");
     expect(pesan).not.toContain("Bukan di daftar");
     expect(pesan).toContain("*Kegiatan Tambahan*\n- Malam keakraban");
@@ -28,6 +32,16 @@ describe("paket Family Gathering Garut City Tour", () => {
     expect(pesan).not.toContain("Rp");
     expect(pesan).not.toContain("*Kegiatan Tambahan*");
     expect(waFamilyGatheringUrl(dasar)).toMatch(/^https:\/\/wa\.me\/6285724981356\?text=/);
+  });
+
+  it("hanya menulis tujuan dari kota yang dipilih: Garut, Bandung, atau Bogor", () => {
+    const pesan = pesanFamilyGathering({ ...dasar, kota: "bandung", tujuan: ["Situ Bagendit", "Gedung Sate", "Jalan Braga"], kegiatan: ["Wisata Jeep Gunung Guntur"] });
+    expect(pesan).toContain("*FAMILY GATHERING BANDUNG CITY TOUR*");
+    expect(pesan).toContain("Kota tujuan: Bandung");
+    expect(pesan).toContain("*Tujuan Pilihan*\n1. Gedung Sate\n2. Jalan Braga");
+    expect(pesan).not.toContain("Situ Bagendit");
+    expect(pesan).not.toContain("Jeep");
+    expect(pesanFamilyGathering({ ...dasar, kota: "bogor", tujuan: ["Kebun Raya Bogor"] })).toContain("Kota tujuan: Bogor");
   });
 
   it("punya menu sendiri di kotak menu beranda yang membuka halamannya", () => {

@@ -27,7 +27,7 @@ const icons = [Compass, Users, MapPinned, Route];
 const colors = ["#6366F1", "#0EA5E9", "#DB2777", "#14B8A6"];
 const stepIcons = [MessageCircle, ClipboardList, Route, Clapperboard];
 const promises = [{ icon: Route, title: "Trip sesuai kamu", note: "Rute fleksibel" }, { icon: Users, title: "Seru bareng tim", note: "Keluarga & gathering" }, { icon: Clapperboard, title: "Cerita ikut pulang", note: "Bonus dokumentasi" }];
-const marqueeItems = ["Wisata Jeep Garut", "Family Gathering Garut", "Outing Kantor", "Family Trip", "Gathering Komunitas", "Study Tour", "Garut • Jawa Barat"];
+const marqueeItems = ["Wisata Jeep Garut", "Family Gathering", "Outing Kantor", "Family Trip", "Gathering Komunitas", "Study Tour", "Garut • Jawa Barat"];
 const photos = [landscapeUrl, coastUrl, friendsUrl];
 const tripPhotos = [jeepSunriseUrl, jeepLavaUrl, jeepPinesUrl, jeepCurugUrl, jeepSituUrl, jeepCikurayUrl];
 const bonusIcons: Record<string, typeof Compass> = { "dokumentasi-digital": Link2, "live-report": Clapperboard };
@@ -81,7 +81,7 @@ export default function TourTravelPage() {
           <div className="eo-hero mt-4 flex flex-wrap items-center justify-center gap-2.5" style={{ animationDelay: "200ms" }}>
             <Button className="wed-sticker eo-btn-shine rounded-full bg-card px-5 text-brand hover:bg-card/90" onClick={() => consult(service)}>{content.heroButton}<ArrowUpRight /></Button>
             <Button className="wed-sticker eo-btn-shine rounded-full bg-primary px-5 text-primary-foreground hover:bg-primary/90" onClick={() => scrollTo("booking-jeep")}><MessageCircle />Booking Jeep<ArrowRight /></Button>
-            <Button asChild className="wed-sticker eo-btn-shine rounded-full bg-brand-sky px-5 text-brand-navy hover:bg-brand-sky/90"><Link href="/family-gathering"><Users />Family Gathering Garut<ArrowRight /></Link></Button>
+            <Button asChild className="wed-sticker eo-btn-shine rounded-full bg-brand-sky px-5 text-brand-navy hover:bg-brand-sky/90"><Link href="/family-gathering"><Users />Family Gathering<ArrowRight /></Link></Button>
           </div>
         </div>
         <div className="relative -mt-2">
@@ -172,7 +172,7 @@ export default function TourTravelPage() {
 
       <section className="mx-auto max-w-5xl px-6 pt-4">
         <div className="flex flex-col gap-4 rounded-3xl border-2 border-dashed border-brand/25 bg-brand-sky/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div className="min-w-0"><p className="text-xs font-bold tracking-wide text-primary">{familyGathering.label}</p><h2 className="mt-1 text-xl font-bold text-brand-navy">{familyGathering.judul}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">Pilih sendiri tujuan wisata Garut untuk keluarga besar, kantor, atau komunitas.</p></div>
+          <div className="min-w-0"><p className="text-xs font-bold tracking-wide text-primary">{familyGathering.label}</p><h2 className="mt-1 text-xl font-bold text-brand-navy">{familyGathering.judul}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">Pilih kota (Garut, Bandung, atau Bogor) dan tujuan wisatanya untuk keluarga besar, kantor, atau komunitas.</p></div>
           <Button asChild size="lg" className="shrink-0 rounded-full"><Link href="/family-gathering"><Users />Lihat paketnya<ArrowRight /></Link></Button>
         </div>
       </section>

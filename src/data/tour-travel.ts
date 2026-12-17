@@ -11,7 +11,7 @@ export const tourTravel = {
     { title: "Gathering & Outbound", description: "Diskusikan perjalanan tim, kebersamaan perusahaan, dan pilihan kegiatan di luar ruang." },
     { title: "Custom Trip", description: "Punya tujuan sendiri? Ceritakan ide perjalananmu dan konsultasikan rutenya bersama tim Nempo." },
   ],
-  note: "Tujuan, jadwal, fasilitas, ketersediaan, dan biaya dikonfirmasi bersama tim Nempo sebelum pemesanan. Harga Wisata Jeep Garut tercantum per orang; Family Gathering Garut dan trip lain belum punya harga paket tetap.",
+  note: "Tujuan, jadwal, fasilitas, ketersediaan, dan biaya dikonfirmasi bersama tim Nempo sebelum pemesanan. Harga Wisata Jeep Garut tercantum per orang; Family Gathering dan trip lain belum punya harga paket tetap.",
   consultationTitle: "Mau pergi ke mana?",
   consultationDescription: "Ceritakan tujuan, jumlah peserta, dan rencana waktumu.",
   button: "Konsultasi via WhatsApp",

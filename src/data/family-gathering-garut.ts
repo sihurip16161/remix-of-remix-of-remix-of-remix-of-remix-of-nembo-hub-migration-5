@@ -1,18 +1,21 @@
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { susunPesanWa } from "@/lib/wa-message";
 
-/** Paket Family Gathering Garut City Tour: pelanggan memilih sendiri tujuannya, harga dikonfirmasi admin. */
+/** Paket Family Gathering City Tour: pelanggan memilih kota lalu tujuannya, harga dikonfirmasi admin. `{kota}` di teks diganti nama kota pilihan. */
 export type FgDurasi = { id: "1h" | "2h1m"; label: string; saran: string; itinerary: Array<{ hari: string; acara: string[] }> };
 export type FgTujuan = { nama: string; ket: string };
 export type FgKelompok = { judul: string; tujuan: FgTujuan[] };
+export type FgKota = { id: "garut" | "bandung" | "bogor"; nama: string; ket: string; kelompok: FgKelompok[]; kegiatan: string[] };
+
+const KEGIATAN_UMUM = ["Outbound & fun games", "Malam keakraban", "Foto keluarga besar"];
 
 export const familyGathering = {
   label: "PAKET FAMILY GATHERING",
-  judul: "Family Gathering Garut City Tour",
-  catatanTangan: "pilih sendiri tujuannya",
+  judul: "Family Gathering City Tour",
+  catatanTangan: "pilih kota dan tujuannya",
   deskripsi:
-    "Kumpul keluarga besar, kantor, atau komunitas sambil keliling Garut. Kamu yang menentukan mau ke mana saja: pilih tujuan di bawah, lalu tim Nempo menyusun rute, jadwal, dan penawarannya.",
-  jemput: "Penjemputan dari Garut, Bandung, Tasikmalaya, Jakarta dan sekitarnya, atau titik kumpul lain yang disepakati.",
+    "Kumpul keluarga besar, kantor, atau komunitas sambil keliling Garut, Bandung, atau Bogor. Kamu yang menentukan mau ke mana saja: pilih kota dan tujuannya, lalu tim Nempo menyusun rute, jadwal, dan penawarannya.",
+  jemput: "Penjemputan dari Garut, Bandung, Bogor, Tasikmalaya, Jakarta dan sekitarnya, atau titik kumpul lain yang disepakati.",
   fasilitas: [
     "Transportasi ber-AC pulang pergi, sesuai jumlah peserta",
     "Driver, BBM, dan parkir",
@@ -34,12 +37,12 @@ export const familyGathering = {
           hari: "Hari itu",
           acara: [
             "Penjemputan di titik kumpul yang disepakati",
-            "Perjalanan menuju Garut",
+            "Perjalanan menuju {kota}",
             "Tujuan pilihan pertama dan kedua",
-            "Makan siang menu khas Garut",
+            "Makan siang menu khas {kota}",
             "Fun games atau outbound ringan (bila dipilih)",
             "Tujuan pilihan berikutnya",
-            "Belanja oleh-oleh khas Garut",
+            "Belanja oleh-oleh khas {kota}",
             "Pengantaran kembali ke titik kumpul",
           ],
         },
@@ -54,9 +57,9 @@ export const familyGathering = {
           hari: "Hari pertama",
           acara: [
             "Penjemputan di titik kumpul yang disepakati",
-            "Perjalanan menuju Garut",
+            "Perjalanan menuju {kota}",
             "Tujuan pilihan pertama dan kedua",
-            "Makan siang menu khas Garut",
+            "Makan siang menu khas {kota}",
             "Check in penginapan dan istirahat",
             "Outbound dan fun games (bila dipilih)",
             "Makan malam",
@@ -69,7 +72,7 @@ export const familyGathering = {
           acara: [
             "Sarapan dan check out",
             "City tour ke tujuan pilihan berikutnya",
-            "Belanja oleh-oleh khas Garut",
+            "Belanja oleh-oleh khas {kota}",
             "Makan siang sebelum pulang",
             "Pengantaran kembali ke titik kumpul",
           ],
@@ -77,55 +80,145 @@ export const familyGathering = {
       ],
     },
   ] satisfies FgDurasi[] as FgDurasi[],
-  kelompok: [
+  kota: [
     {
-      judul: "Alam & danau",
-      tujuan: [
-        { nama: "Situ Bagendit", ket: "Danau, rakit bambu, sepeda air" },
-        { nama: "Kebun Mawar Situhapa", ket: "Taman bunga di Samarang" },
-        { nama: "Talaga Bodas", ket: "Kawah berair putih di Wanaraja" },
-        { nama: "Kawah Kamojang", ket: "Kawah dan uap panas bumi" },
+      id: "garut",
+      nama: "Garut",
+      ket: "Danau, air panas, dan kerajinan kulit",
+      kegiatan: [...KEGIATAN_UMUM, "Wisata Jeep Gunung Guntur"],
+      kelompok: [
+      {
+        judul: "Alam & danau",
+        tujuan: [
+          { nama: "Situ Bagendit", ket: "Danau, rakit bambu, sepeda air" },
+          { nama: "Kebun Mawar Situhapa", ket: "Taman bunga di Samarang" },
+          { nama: "Talaga Bodas", ket: "Kawah berair putih di Wanaraja" },
+          { nama: "Kawah Kamojang", ket: "Kawah dan uap panas bumi" },
+        ],
+      },
+      {
+        judul: "Air panas & santai",
+        tujuan: [
+          { nama: "Cipanas Garut", ket: "Pemandian air panas kaki Gunung Guntur" },
+          { nama: "Kawasan Darajat", ket: "Kolam air panas di ketinggian" },
+        ],
+      },
+      {
+        judul: "Sejarah & kota",
+        tujuan: [
+          { nama: "Candi Cangkuang & Kampung Pulo", ket: "Menyeberang naik rakit di Leles" },
+          { nama: "Alun-Alun & Masjid Agung Garut", ket: "Ikon pusat kota" },
+          { nama: "Kampung Batik Garutan", ket: "Melihat batik tulis khas Garut" },
+        ],
+      },
+      {
+        judul: "Belanja & kuliner",
+        tujuan: [
+          { nama: "Sentra Kulit Sukaregang", ket: "Jaket, tas, dan sepatu kulit" },
+          { nama: "Pusat oleh-oleh dodol & cokelat", ket: "Dodol, cokelat, dan camilan Garut" },
+          { nama: "Kuliner khas Garut", ket: "Nasi liwet, baso aci, burayot" },
+        ],
+      },
+  ],
+    },
+    {
+      id: "bandung",
+      nama: "Bandung",
+      ket: "Ikon kota, Lembang, dan Ciwidey",
+      kegiatan: KEGIATAN_UMUM,
+      kelompok: [
+        {
+          judul: "Ikon kota",
+          tujuan: [
+            { nama: "Gedung Sate", ket: "Ikon Kota Bandung" },
+            { nama: "Gedung Merdeka & Jalan Asia Afrika", ket: "Kawasan bersejarah" },
+            { nama: "Alun-Alun Bandung", ket: "Masjid Raya dan taman kota" },
+            { nama: "Jalan Braga", ket: "Jalan tua untuk jalan santai dan foto" },
+          ],
+        },
+        {
+          judul: "Lembang & alam",
+          tujuan: [
+            { nama: "Tangkuban Perahu", ket: "Kawah gunung di Lembang" },
+            { nama: "Floating Market Lembang", ket: "Pasar apung dan wahana keluarga" },
+            { nama: "Kawah Putih Ciwidey", ket: "Danau kawah di Bandung selatan" },
+          ],
+        },
+        {
+          judul: "Air panas & budaya",
+          tujuan: [
+            { nama: "Sari Ater Hot Spring", ket: "Pemandian air panas Ciater" },
+            { nama: "Saung Angklung Udjo", ket: "Pertunjukan angklung" },
+          ],
+        },
+        {
+          judul: "Belanja & kuliner",
+          tujuan: [
+            { nama: "Pusat oleh-oleh Bandung", ket: "Bolu, brownies, batagor" },
+            { nama: "Factory outlet", ket: "Belanja pakaian" },
+            { nama: "Kuliner khas Bandung", ket: "Nasi timbel, batagor, surabi" },
+          ],
+        },
       ],
     },
     {
-      judul: "Air panas & santai",
-      tujuan: [
-        { nama: "Cipanas Garut", ket: "Pemandian air panas kaki Gunung Guntur" },
-        { nama: "Kawasan Darajat", ket: "Kolam air panas di ketinggian" },
+      id: "bogor",
+      nama: "Bogor",
+      ket: "Kebun Raya, Puncak, dan kuliner",
+      kegiatan: KEGIATAN_UMUM,
+      kelompok: [
+        {
+          judul: "Ikon kota",
+          tujuan: [
+            { nama: "Kebun Raya Bogor", ket: "Taman luas di tengah kota" },
+            { nama: "Kawasan Istana Bogor", ket: "Melihat istana dan rusa dari luar pagar" },
+            { nama: "Jalan Suryakencana", ket: "Kawasan pecinan dan jajanan" },
+          ],
+        },
+        {
+          judul: "Puncak & alam",
+          tujuan: [
+            { nama: "Kebun Teh Puncak", ket: "Jalan santai di kebun teh" },
+            { nama: "Telaga Warna", ket: "Danau di kawasan Puncak" },
+            { nama: "Curug Cilember", ket: "Air terjun bertingkat" },
+          ],
+        },
+        {
+          judul: "Wisata keluarga",
+          tujuan: [
+            { nama: "Taman Safari Bogor", ket: "Melihat satwa dari kendaraan" },
+            { nama: "Cimory Dairyland", ket: "Peternakan dan taman bermain" },
+            { nama: "Taman Wisata Matahari", ket: "Wahana dan permainan keluarga" },
+          ],
+        },
+        {
+          judul: "Belanja & kuliner",
+          tujuan: [
+            { nama: "Pusat oleh-oleh Bogor", ket: "Roti unyil, lapis talas, asinan" },
+            { nama: "Kuliner khas Bogor", ket: "Soto mi, doclang, cungkring" },
+          ],
+        },
       ],
     },
-    {
-      judul: "Sejarah & kota",
-      tujuan: [
-        { nama: "Candi Cangkuang & Kampung Pulo", ket: "Menyeberang naik rakit di Leles" },
-        { nama: "Alun-Alun & Masjid Agung Garut", ket: "Ikon pusat kota" },
-        { nama: "Kampung Batik Garutan", ket: "Melihat batik tulis khas Garut" },
-      ],
-    },
-    {
-      judul: "Belanja & kuliner",
-      tujuan: [
-        { nama: "Sentra Kulit Sukaregang", ket: "Jaket, tas, dan sepatu kulit" },
-        { nama: "Pusat oleh-oleh dodol & cokelat", ket: "Dodol, cokelat, dan camilan Garut" },
-        { nama: "Kuliner khas Garut", ket: "Nasi liwet, baso aci, burayot" },
-      ],
-    },
-  ] satisfies FgKelompok[] as FgKelompok[],
-  kegiatan: ["Outbound & fun games", "Malam keakraban", "Wisata Jeep Gunung Guntur", "Foto keluarga besar"],
+  ] satisfies FgKota[] as FgKota[],
   requestNote: "Tujuan yang kamu mau belum ada di daftar? Tulis saja di kolom tujuan lain.",
   hargaNote: "Harga belum tercantum: mengikuti tujuan yang dipilih, jumlah peserta, dan tanggal, lalu dikonfirmasi tim Nempo di WhatsApp.",
   perlengkapan: [
-    { judul: "Pakaian & alas kaki", isi: ["Jaket atau sweater, udara Garut sejuk", "Pakaian ganti secukupnya", "Sepatu atau sandal yang nyaman untuk berjalan", "Sandal cadangan untuk ke pemandian air panas"] },
+    { judul: "Pakaian & alas kaki", isi: ["Jaket atau sweater, udara pegunungan sejuk", "Pakaian ganti secukupnya", "Sepatu atau sandal yang nyaman untuk berjalan", "Sandal cadangan untuk ke pemandian air panas"] },
     { judul: "Perlengkapan pribadi", isi: ["Obat-obatan pribadi", "Topi dan kacamata hitam", "Payung atau jas hujan ringan", "Perlengkapan mandi"] },
     { judul: "Untuk danau & air panas", isi: ["Handuk kecil dan pakaian renang", "Kantong tahan air untuk baju basah", "Sunblock dan losion anti nyamuk"] },
     { judul: "Lain-lain", isi: ["Ponsel atau kamera dengan baterai penuh dan powerbank", "Uang tunai secukupnya", "Kartu identitas", "Perlengkapan ibadah"] },
   ],
 };
 
-export const FG_SEMUA_TUJUAN = familyGathering.kelompok.flatMap((k) => k.tujuan.map((t) => t.nama));
+export const fgKota = (id: string): FgKota => familyGathering.kota.find((k) => k.id === id) ?? (familyGathering.kota[0] as FgKota);
+export const fgTujuanKota = (id: string) => fgKota(id).kelompok.flatMap((k) => k.tujuan.map((t) => t.nama));
+/** Mengganti `{kota}` di teks gambaran acara dengan nama kota pilihan. */
+export const fgTeks = (teks: string, kota: FgKota) => teks.replaceAll("{kota}", kota.nama);
 
 export type FgPesanan = {
   nama: string;
+  kota: FgKota["id"];
   durasi: FgDurasi["id"];
   peserta: string;
   tanggal: string;
@@ -142,18 +235,20 @@ const tanggalPanjang = (iso: string) => {
 };
 
 export function pesanFamilyGathering(p: FgPesanan): string {
-  // Urutan mengikuti daftar di halaman, dan hanya nama yang memang ada di daftar.
-  const tujuan = FG_SEMUA_TUJUAN.filter((n) => p.tujuan.includes(n));
-  const kegiatan = familyGathering.kegiatan.filter((k) => p.kegiatan.includes(k));
+  const kota = fgKota(p.kota);
+  // Urutan mengikuti daftar di halaman, dan hanya nama yang memang ada di daftar kota itu.
+  const tujuan = fgTujuanKota(kota.id).filter((n) => p.tujuan.includes(n));
+  const kegiatan = kota.kegiatan.filter((k) => p.kegiatan.includes(k));
   const durasi = familyGathering.durasi.find((d) => d.id === p.durasi) ?? familyGathering.durasi[0];
   return susunPesanWa({
-    judul: "Family Gathering Garut City Tour",
-    salam: "Halo Nempo, saya ingin paket Family Gathering Garut City Tour.",
+    judul: `Family Gathering ${kota.nama} City Tour`,
+    salam: `Halo Nempo, saya ingin paket Family Gathering ${kota.nama} City Tour.`,
     bagian: [
       {
         judul: "Data Pemesan",
         baris: [
           `Nama: ${p.nama.trim()}`,
+          `Kota tujuan: ${kota.nama}`,
           `Durasi: ${durasi?.label ?? ""}`,
           `Jumlah peserta: ${p.peserta.trim()} orang`,
           `Tanggal: ${tanggalPanjang(p.tanggal) || "Fleksibel"}`,
