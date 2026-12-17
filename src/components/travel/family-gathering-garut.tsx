@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import type React from "react";
-import { ArrowRight, BedDouble, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, ChevronLeft, ChevronRight, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
 import coverUrl from "@/assets/family-gathering-garut.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
@@ -38,6 +38,8 @@ export function FamilyGatheringGarut() {
   const [kegiatan, setKegiatan] = useState<string[]>([]);
   const [tujuanLain, setTujuanLain] = useState("");
   const [catatan, setCatatan] = useState("");
+  const rel = useRef<HTMLUListElement>(null);
+  const geser = (arah: 1 | -1) => rel.current?.scrollBy({ left: arah * rel.current.clientWidth * 0.8, behavior: "smooth" });
   const kota = fgKota(kotaId);
   // Ganti kota: pilihan tujuan dan kegiatan kota sebelumnya dikosongkan.
   const gantiKota = (id: FgKota["id"]) => { if (id === kotaId) return; setKotaId(id); setTujuan([]); setKegiatan([]); };
@@ -108,15 +110,23 @@ export function FamilyGatheringGarut() {
 
         <Reveal delay={80}>
           <div className="mt-8">
-            <h2 className="text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">Semua sudah diurus</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Rombongan tinggal datang dan menikmati perjalanannya.</p>
-            <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="flex items-end justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">Semua sudah diurus</h2>
+                <p className="mt-1 text-sm text-muted-foreground">Rombongan tinggal datang dan menikmati perjalanannya. Geser untuk melihat semuanya.</p>
+              </div>
+              <div className="hidden shrink-0 gap-2 sm:flex">
+                <button type="button" aria-label="Fasilitas sebelumnya" onClick={() => geser(-1)} className="grid size-10 place-items-center rounded-full border border-border bg-card text-brand-navy transition hover:bg-secondary"><ChevronLeft className="size-5" /></button>
+                <button type="button" aria-label="Fasilitas berikutnya" onClick={() => geser(1)} className="grid size-10 place-items-center rounded-full border border-border bg-card text-brand-navy transition hover:bg-secondary"><ChevronRight className="size-5" /></button>
+              </div>
+            </div>
+            <ul ref={rel} aria-label="Fasilitas paket" className="scrollbar-hide -mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8">
               {fg.fasilitas.map((f, i) => { const Ikon = ikonFasilitas[i] ?? Check; return (
-                <li key={f} className="flex min-w-0 flex-col gap-2 rounded-2xl border border-border bg-card p-3.5 text-sm leading-5 transition hover:-translate-y-0.5 hover:shadow-md">
+                <li key={f} className="flex w-40 shrink-0 snap-start flex-col gap-2 rounded-2xl border border-border bg-card p-3.5 text-sm leading-5 sm:w-48">
                   <span className="grid size-9 place-items-center rounded-lg bg-primary/10 text-primary"><Ikon className="size-5" /></span>{f}
                 </li>
               ); })}
-              <li className="col-span-2 flex min-w-0 items-center gap-3 rounded-2xl bg-brand-navy p-3.5 text-xs leading-5 text-primary-foreground sm:col-span-3 lg:col-span-1 lg:flex-col lg:items-start"><MapPin className="size-5 shrink-0 text-brand-sky" />{fg.jemput}</li>
+              <li className="flex w-64 shrink-0 snap-start flex-col gap-2 rounded-2xl bg-brand-navy p-3.5 text-xs leading-5 text-primary-foreground"><MapPin className="size-5 shrink-0 text-brand-sky" />{fg.jemput}</li>
             </ul>
           </div>
         </Reveal>
