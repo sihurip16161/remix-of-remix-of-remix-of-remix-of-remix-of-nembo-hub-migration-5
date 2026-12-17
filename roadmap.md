@@ -213,3 +213,4 @@
 - [x] Formulir Pesanan: nomor induk pelajar / nomor identitas mahasiswa bila status pelajar atau mahasiswa
 - [x] 16 Des 2026: Menu Client Access diganti menjadi Promo (membuka halaman promo GGS).
 - [x] 16 Des 2026: Promo GGS dimasukkan ke notifikasi (hanya selama promo berlaku).
+- [x] 17 Des 2026: Menu Promo membuka halaman pilihan brand mitra (penjelasan brand) sebelum halaman promonya.

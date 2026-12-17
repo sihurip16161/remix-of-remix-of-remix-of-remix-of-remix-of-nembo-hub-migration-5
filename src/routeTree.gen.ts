@@ -26,6 +26,7 @@ import { Route as PasarSeniGarut2026RouteImport } from './routes/pasar-seni-garu
 import { Route as PenginapanRouteImport } from './routes/penginapan'
 import { Route as PesananRouteImport } from './routes/pesanan'
 import { Route as ProdukCustomRouteImport } from './routes/produk-custom'
+import { Route as PromoRouteImport } from './routes/promo'
 import { Route as PromoGgsBeautyRouteImport } from './routes/promo-ggs-beauty'
 import { Route as RaksaBumiRouteImport } from './routes/raksa-bumi'
 import { Route as RecruitmentRouteImport } from './routes/recruitment'
@@ -161,6 +162,11 @@ const PesananRoute = PesananRouteImport.update({
 const ProdukCustomRoute = ProdukCustomRouteImport.update({
   id: '/produk-custom',
   path: '/produk-custom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromoRoute = PromoRouteImport.update({
+  id: '/promo',
+  path: '/promo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PromoGgsBeautyRoute = PromoGgsBeautyRouteImport.update({
@@ -451,6 +457,7 @@ export interface FileRoutesByFullPath {
   '/penginapan': typeof PenginapanRoute
   '/pesanan': typeof PesananRoute
   '/produk-custom': typeof ProdukCustomRoute
+  '/promo': typeof PromoRoute
   '/promo-ggs-beauty': typeof PromoGgsBeautyRoute
   '/raksa-bumi': typeof RaksaBumiRoute
   '/recruitment': typeof RecruitmentRoute
@@ -521,6 +528,7 @@ export interface FileRoutesByTo {
   '/penginapan': typeof PenginapanRoute
   '/pesanan': typeof PesananRoute
   '/produk-custom': typeof ProdukCustomRoute
+  '/promo': typeof PromoRoute
   '/promo-ggs-beauty': typeof PromoGgsBeautyRoute
   '/raksa-bumi': typeof RaksaBumiRoute
   '/recruitment': typeof RecruitmentRoute
@@ -592,6 +600,7 @@ export interface FileRoutesById {
   '/penginapan': typeof PenginapanRoute
   '/pesanan': typeof PesananRoute
   '/produk-custom': typeof ProdukCustomRoute
+  '/promo': typeof PromoRoute
   '/promo-ggs-beauty': typeof PromoGgsBeautyRoute
   '/raksa-bumi': typeof RaksaBumiRoute
   '/recruitment': typeof RecruitmentRoute
@@ -664,6 +673,7 @@ export interface FileRouteTypes {
     | '/penginapan'
     | '/pesanan'
     | '/produk-custom'
+    | '/promo'
     | '/promo-ggs-beauty'
     | '/raksa-bumi'
     | '/recruitment'
@@ -734,6 +744,7 @@ export interface FileRouteTypes {
     | '/penginapan'
     | '/pesanan'
     | '/produk-custom'
+    | '/promo'
     | '/promo-ggs-beauty'
     | '/raksa-bumi'
     | '/recruitment'
@@ -804,6 +815,7 @@ export interface FileRouteTypes {
     | '/penginapan'
     | '/pesanan'
     | '/produk-custom'
+    | '/promo'
     | '/promo-ggs-beauty'
     | '/raksa-bumi'
     | '/recruitment'
@@ -875,6 +887,7 @@ export interface RootRouteChildren {
   PenginapanRoute: typeof PenginapanRoute
   PesananRoute: typeof PesananRoute
   ProdukCustomRoute: typeof ProdukCustomRoute
+  PromoRoute: typeof PromoRoute
   PromoGgsBeautyRoute: typeof PromoGgsBeautyRoute
   RaksaBumiRoute: typeof RaksaBumiRoute
   RecruitmentRoute: typeof RecruitmentRoute
@@ -1032,6 +1045,13 @@ declare module '@tanstack/react-router' {
       path: '/produk-custom'
       fullPath: '/produk-custom'
       preLoaderRoute: typeof ProdukCustomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/promo': {
+      id: '/promo'
+      path: '/promo'
+      fullPath: '/promo'
+      preLoaderRoute: typeof PromoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/promo-ggs-beauty': {
@@ -1478,6 +1498,7 @@ const rootRouteChildren: RootRouteChildren = {
   PenginapanRoute: PenginapanRoute,
   PesananRoute: PesananRoute,
   ProdukCustomRoute: ProdukCustomRoute,
+  PromoRoute: PromoRoute,
   PromoGgsBeautyRoute: PromoGgsBeautyRoute,
   RaksaBumiRoute: RaksaBumiRoute,
   RecruitmentRoute: RecruitmentRoute,
