@@ -38,6 +38,7 @@ export function FamilyGatheringGarut() {
   const [tanggal, setTanggal] = useState("");
   const [jemput, setJemput] = useState("");
   const [tujuan, setTujuan] = useState<string[]>([]);
+  const [grup, setGrup] = useState(0);
   const [kegiatan, setKegiatan] = useState<string[]>([]);
   const [tujuanLain, setTujuanLain] = useState("");
   const [catatan, setCatatan] = useState("");
@@ -63,7 +64,8 @@ export function FamilyGatheringGarut() {
   }, [jalan]);
   const kota = fgKota(kotaId);
   // Ganti kota: pilihan tujuan dan kegiatan kota sebelumnya dikosongkan.
-  const gantiKota = (id: FgKota["id"]) => { if (id === kotaId) return; setKotaId(id); setTujuan([]); setKegiatan([]); };
+  const grupAktif = Math.min(grup, kota.kelompok.length - 1);
+  const gantiKota = (id: FgKota["id"]) => { if (id === kotaId) return; setKotaId(id); setTujuan([]); setKegiatan([]); setGrup(0); };
   const pilihan = fg.durasi.find((d) => d.id === durasi) ?? fg.durasi[0];
 
   // Tidak ada yang disimpan: formulir langsung membuka WhatsApp Nempo dari klik ini.
@@ -165,23 +167,24 @@ export function FamilyGatheringGarut() {
         <form id="susun" aria-label="Pesan Family Gathering" data-no-deer onSubmit={kirim} className="mt-8 scroll-mt-24 rounded-3xl border border-border bg-card p-5 shadow-xl sm:p-8">
           <p className="text-xs font-bold tracking-wide text-primary">SUSUN SENDIRI</p>
           <h2 className="mb-6 mt-1 text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">Rancang perjalanan rombonganmu</h2>
-          <fieldset id="tujuan" className="scroll-mt-24">
+          <fieldset id="tujuan" className="min-w-0 scroll-mt-24">
             <legend><Langkah n={1}>Pilih tujuan di {kota.nama}</Langkah></legend>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">Ketuk tujuan yang kamu mau, boleh lebih dari satu. {fg.requestNote}</p>
-            <div className="mt-4 grid gap-5 md:grid-cols-2">
-              {kota.kelompok.map((k) => (
-                <div key={k.judul} role="group" aria-label={k.judul}>
-                  <p className="mb-2 text-xs font-bold tracking-wide text-primary">{k.judul.toUpperCase()}</p>
-                  <div className="grid gap-2">
-                    {k.tujuan.map((t) => { const on = tujuan.includes(t.nama); return (
-                      <button type="button" key={t.nama} aria-pressed={on} onClick={() => setTujuan((p) => toggle(p, t.nama))} className={chip(on)}>
-                        <span className={box(on)}>{on && <Check className="size-3" strokeWidth={3} />}</span>
-                        <span className="min-w-0"><span className="block font-semibold">{t.nama}</span><span className="block text-xs text-muted-foreground">{t.ket}</span></span>
-                      </button>
-                    ); })}
-                  </div>
-                </div>
-              ))}
+            <div role="tablist" aria-label="Jenis tempat" className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none]">
+              {kota.kelompok.map((k, i) => { const on = i === grupAktif; const n = k.tujuan.filter((t) => tujuan.includes(t.nama)).length; return (
+                <button key={k.judul} type="button" role="tab" id={`fg-tab-${i}`} aria-selected={on} aria-controls="fg-panel-tujuan" onClick={() => setGrup(i)} className={`flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-bold transition ${on ? "border-brand-navy bg-brand-navy text-primary-foreground" : "border-border bg-background text-brand-navy hover:border-brand/40"}`}>
+                  {k.judul}
+                  {n > 0 && <span className={`grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] ${on ? "bg-primary-foreground text-brand-navy" : "bg-primary text-primary-foreground"}`}>{n}</span>}
+                </button>
+              ); })}
+            </div>
+            <div id="fg-panel-tujuan" role="tabpanel" aria-labelledby={`fg-tab-${grupAktif}`} className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {(kota.kelompok[grupAktif]?.tujuan ?? []).map((t) => { const on = tujuan.includes(t.nama); return (
+                <button type="button" key={t.nama} aria-pressed={on} onClick={() => setTujuan((p) => toggle(p, t.nama))} className={chip(on)}>
+                  <span className={box(on)}>{on && <Check className="size-3" strokeWidth={3} />}</span>
+                  <span className="min-w-0"><span className="block font-semibold">{t.nama}</span><span className="block text-xs text-muted-foreground">{t.ket}</span></span>
+                </button>
+              ); })}
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground" aria-live="polite">
               <span>{tujuan.length ? `${tujuan.length} tujuan dipilih` : "Belum ada tujuan dipilih. Boleh dikosongkan kalau mau minta rekomendasi."}</span>

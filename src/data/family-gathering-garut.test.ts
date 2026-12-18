@@ -34,6 +34,12 @@ describe("paket Family Gathering City Tour", () => {
     expect(waFamilyGatheringUrl(dasar)).toMatch(/^https:\/\/wa\.me\/6285724981356\?text=/);
   });
 
+  it("Garut punya paling banyak pilihan tempat, termasuk pantai selatan", () => {
+    const garut = fgTujuanKota("garut");
+    expect(garut.length).toBeGreaterThanOrEqual(30);
+    expect(garut).toEqual(expect.arrayContaining(["Pantai Santolo", "Kawah Papandayan", "Curug Orok", "Situ Bagendit"]));
+  });
+
   it("hanya menulis tujuan dari kota yang dipilih: Garut, Bandung, atau Bogor", () => {
     const pesan = pesanFamilyGathering({ ...dasar, kota: "bandung", tujuan: ["Situ Bagendit", "Gedung Sate", "Jalan Braga"], kegiatan: ["Wisata Jeep Gunung Guntur"] });
     expect(pesan).toContain("*FAMILY GATHERING BANDUNG CITY TOUR*");

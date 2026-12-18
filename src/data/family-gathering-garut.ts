@@ -84,42 +84,77 @@ export const familyGathering = {
     {
       id: "garut",
       nama: "Garut",
-      ket: "Danau, air panas, dan kerajinan kulit",
+      ket: "Danau, kawah, curug, pantai, dan kulit",
       kegiatan: [...KEGIATAN_UMUM, "Wisata Jeep Gunung Guntur"],
       kelompok: [
-      {
-        judul: "Alam & danau",
-        tujuan: [
-          { nama: "Situ Bagendit", ket: "Danau, rakit bambu, sepeda air" },
-          { nama: "Kebun Mawar Situhapa", ket: "Taman bunga di Samarang" },
-          { nama: "Talaga Bodas", ket: "Kawah berair putih di Wanaraja" },
-          { nama: "Kawah Kamojang", ket: "Kawah dan uap panas bumi" },
-        ],
-      },
-      {
-        judul: "Air panas & santai",
-        tujuan: [
-          { nama: "Cipanas Garut", ket: "Pemandian air panas kaki Gunung Guntur" },
-          { nama: "Kawasan Darajat", ket: "Kolam air panas di ketinggian" },
-        ],
-      },
-      {
-        judul: "Sejarah & kota",
-        tujuan: [
-          { nama: "Candi Cangkuang & Kampung Pulo", ket: "Menyeberang naik rakit di Leles" },
-          { nama: "Alun-Alun & Masjid Agung Garut", ket: "Ikon pusat kota" },
-          { nama: "Kampung Batik Garutan", ket: "Melihat batik tulis khas Garut" },
-        ],
-      },
-      {
-        judul: "Belanja & kuliner",
-        tujuan: [
-          { nama: "Sentra Kulit Sukaregang", ket: "Jaket, tas, dan sepatu kulit" },
-          { nama: "Pusat oleh-oleh dodol & cokelat", ket: "Dodol, cokelat, dan camilan Garut" },
-          { nama: "Kuliner khas Garut", ket: "Nasi liwet, baso aci, burayot" },
-        ],
-      },
-  ],
+        {
+          judul: "Danau & taman",
+          tujuan: [
+            { nama: "Situ Bagendit", ket: "Danau, rakit bambu, sepeda air" },
+            { nama: "Situ Cangkuang", ket: "Danau tenang di Leles" },
+            { nama: "Situ Cibeureum", ket: "Danau kecil di kaki gunung" },
+            { nama: "Kebun Mawar Situhapa", ket: "Taman bunga di Samarang" },
+            { nama: "Taman Satwa Cikembulan", ket: "Kebun binatang mini di Kadungora" },
+            { nama: "Kebun Teh Dayeuhmanggung", ket: "Hamparan teh di Cilawu" },
+            { nama: "Hutan Pinus Cirorek", ket: "Teduh, cocok untuk foto rombongan" },
+          ],
+        },
+        {
+          judul: "Kawah & gunung",
+          tujuan: [
+            { nama: "Kawah Papandayan", ket: "Kawah, hutan mati, jalur landai" },
+            { nama: "Talaga Bodas", ket: "Kawah berair putih di Wanaraja" },
+            { nama: "Kawah Kamojang", ket: "Kawah dan uap panas bumi" },
+            { nama: "Kawasan Gunung Guntur", ket: "Pemandangan kota dari kaki gunung" },
+          ],
+        },
+        {
+          judul: "Air terjun & sungai",
+          tujuan: [
+            { nama: "Curug Orok", ket: "Air terjun di kebun teh Cikajang" },
+            { nama: "Curug Sanghyang Taraje", ket: "Air terjun kembar di Pamulihan" },
+            { nama: "Curug Cihanyawar", ket: "Air terjun sejuk di Cilawu" },
+            { nama: "Leuwi Jurig", ket: "Sungai jernih bertebing batu" },
+          ],
+        },
+        {
+          judul: "Air panas & santai",
+          tujuan: [
+            { nama: "Cipanas Garut", ket: "Pemandian air panas kaki Gunung Guntur" },
+            { nama: "Kawasan Darajat", ket: "Kolam air panas di ketinggian" },
+            { nama: "Waterpark air panas Cipanas", ket: "Seluncuran dan kolam untuk anak" },
+          ],
+        },
+        {
+          judul: "Pantai Garut selatan",
+          tujuan: [
+            { nama: "Pantai Santolo", ket: "Pasir putih dan perahu nelayan" },
+            { nama: "Pantai Sayang Heulang", ket: "Karang dan ombak, dekat Santolo" },
+            { nama: "Pantai Rancabuaya", ket: "Pantai karang di Caringin" },
+            { nama: "Puncak Guha", ket: "Tebing dengan pemandangan laut lepas" },
+          ],
+        },
+        {
+          judul: "Sejarah & budaya",
+          tujuan: [
+            { nama: "Candi Cangkuang & Kampung Pulo", ket: "Menyeberang naik rakit di Leles" },
+            { nama: "Alun-Alun & Masjid Agung Garut", ket: "Ikon pusat kota" },
+            { nama: "Kampung Batik Garutan", ket: "Melihat batik tulis khas Garut" },
+            { nama: "Kampung Adat Dukuh", ket: "Kampung adat di Cikelet" },
+            { nama: "Makam Godog", ket: "Wisata ziarah di Karangpawitan" },
+          ],
+        },
+        {
+          judul: "Belanja & kuliner",
+          tujuan: [
+            { nama: "Sentra Kulit Sukaregang", ket: "Jaket, tas, dan sepatu kulit" },
+            { nama: "Pusat oleh-oleh dodol & cokelat", ket: "Dodol, cokelat, dan camilan Garut" },
+            { nama: "Sentra Akar Wangi", ket: "Kerajinan akar wangi khas Garut" },
+            { nama: "Kuliner khas Garut", ket: "Nasi liwet, baso aci, burayot" },
+            { nama: "Sate & domba Garut", ket: "Makan bersama menu domba Garut" },
+          ],
+        },
+      ],
     },
     {
       id: "bandung",
