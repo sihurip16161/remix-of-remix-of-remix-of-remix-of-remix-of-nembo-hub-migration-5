@@ -1,5 +1,5 @@
-import { streamResponse, GatewayError, PaymentRequiredError, RateLimitError } from "@lovable.dev/ai-gateway";
-import { hariRundown, rundownSchema, teksMintaRundown, type MintaRundown, type RundownFg } from "@/data/family-gathering-rundown";
+import { streamResponse, GatewayError } from "@lovable.dev/ai-gateway";
+import { hariRundown, rundownSchema, rundownTetap, teksMintaRundown, type MintaRundown, type RundownFg } from "@/data/family-gathering-rundown";
 
 const INSTRUKSI = `Kamu perencana perjalanan Nempo untuk paket Family Gathering City Tour di Jawa Barat. Dari data rombongan, susun rekomendasi rundown yang realistis.
 Aturan:
@@ -16,8 +16,23 @@ Aturan:
 
 const acara = { type: "object", additionalProperties: false, required: ["jam", "kegiatan", "keterangan"], properties: { jam: { type: "string" }, kegiatan: { type: "string" }, keterangan: { type: "string" } } } as const;
 
-export async function susunRundownFg(m: MintaRundown): Promise<{ rundown: RundownFg | null; error: string | null }> {
+export type HasilRundownFg = { rundown: RundownFg; sumber: "model" | "tetap" };
+const BATAS_MS = 50_000;
+
+/** Mencoba menyusun lewat model; bila kunci tidak terpasang, gagal, atau terlalu lama, memakai rundown aturan tetap. */
+export async function susunRundownFg(m: MintaRundown): Promise<HasilRundownFg> {
+  if (!process.env["LOVABLE_API_KEY"]) return { rundown: rundownTetap(m), sumber: "tetap" };
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
+    const lewat = new Promise<never>((_, tolak) => { timer = setTimeout(() => tolak(new Error("rundown terlalu lama")), BATAS_MS); });
+    return { rundown: await Promise.race([lewatModel(m), lewat]), sumber: "model" };
+  } catch (e) {
+    console.error("rundown family gathering lewat model gagal, memakai aturan tetap", e instanceof GatewayError ? { code: e.code, ids: e.ids } : e);
+    return { rundown: rundownTetap(m), sumber: "tetap" };
+  } finally { clearTimeout(timer); }
+}
+
+async function lewatModel(m: MintaRundown): Promise<RundownFg> {
     const stream = await streamResponse({
       model: "openai/gpt-6-astra",
       instructions: INSTRUKSI,
@@ -36,11 +51,6 @@ export async function susunRundownFg(m: MintaRundown): Promise<{ rundown: Rundow
     }
     const rundown = rundownSchema.parse(JSON.parse(teks));
     // Jumlah hari mengikuti tanggal pengunjung, bukan keputusan model.
-    return { rundown: { ...rundown, hari: rundown.hari.slice(0, hariRundown(m)) }, error: null };
-  } catch (e) {
-    console.error("rundown family gathering gagal", e instanceof GatewayError ? { code: e.code, ids: e.ids } : e);
-    if (e instanceof RateLimitError) return { rundown: null, error: "Layanan sedang sibuk. Coba lagi beberapa saat lagi." };
-    if (e instanceof PaymentRequiredError) return { rundown: null, error: "Rekomendasi rundown sedang tidak tersedia. Kirim pilihanmu ke WhatsApp, tim Nempo yang menyusunnya." };
-    return { rundown: null, error: "Rundown belum bisa disusun. Coba lagi, atau kirim pilihanmu ke WhatsApp." };
-  }
+    if (rundown.hari.some((h) => h.acara.length === 0)) throw new Error("rundown model kosong");
+    return { ...rundown, hari: rundown.hari.slice(0, hariRundown(m)) };
 }

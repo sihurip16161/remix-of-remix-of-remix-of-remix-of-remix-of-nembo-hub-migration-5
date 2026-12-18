@@ -3,17 +3,18 @@ import { useServerFn } from "@tanstack/react-start";
 import { ListChecks, Loader2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { rundownFamilyGathering } from "@/lib/fg-rundown.functions";
-import { kunciRundown, validasiMintaRundown, type MintaRundown, type RundownFg } from "@/data/family-gathering-rundown";
+import { kunciRundown, rundownTetap, validasiMintaRundown, type MintaRundown, type RundownFg } from "@/data/family-gathering-rundown";
 
 /**
  * Rekomendasi rundown dari pilihan pengunjung (jenis rombongan, tanggal, kota dan tujuan, peserta, kegiatan).
  * Sebelum diminta, `children` (gambaran acara umum) yang tampil. Tidak ada yang disimpan.
+ * Bila penyusunan lewat model tidak tersedia atau gagal, rundown aturan tetap yang tampil, jadi pengunjung selalu mendapat rundown.
  */
 export function FgRundown({ minta, onButuhPeserta, children }: { minta: MintaRundown; onButuhPeserta: () => void; children: ReactNode }) {
   const susun = useServerFn(rundownFamilyGathering);
   const [memuat, setMemuat] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [hasil, setHasil] = useState<{ kunci: string; rundown: RundownFg } | null>(null);
+  const [hasil, setHasil] = useState<{ kunci: string; rundown: RundownFg; sumber: "model" | "tetap" } | null>(null);
   const kunci = kunciRundown(minta);
   const usang = hasil !== null && hasil.kunci !== kunci;
 
@@ -24,16 +25,15 @@ export function FgRundown({ minta, onButuhPeserta, children }: { minta: MintaRun
     setMemuat(true);
     try {
       const r = await susun({ data: minta });
-      setError(r.error);
-      if (r.rundown) setHasil({ kunci, rundown: r.rundown });
-    } catch { setError("Rundown belum bisa disusun. Coba lagi, atau kirim pilihanmu ke WhatsApp."); }
+      setHasil({ kunci, ...r });
+    } catch { setHasil({ kunci, rundown: rundownTetap(minta), sumber: "tetap" }); } // server tak terjangkau: susun di sini dengan aturan tetap
     finally { setMemuat(false); }
   }
 
   return (
     <div aria-busy={memuat}>
       {hasil ? (
-        <section aria-label="Rekomendasi rundown">
+        <section aria-label="Rekomendasi rundown" data-sumber={hasil.sumber}>
           <h3 className="font-semibold">Rekomendasi rundown untuk rombonganmu</h3>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">{hasil.rundown.ringkasan}</p>
           {hasil.rundown.hari.map((h) => (
