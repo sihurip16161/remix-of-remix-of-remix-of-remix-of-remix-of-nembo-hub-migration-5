@@ -7,7 +7,7 @@ export type FgTujuan = { nama: string; ket: string };
 export type FgKelompok = { judul: string; tujuan: FgTujuan[] };
 export type FgKota = { id: "garut" | "bandung" | "bogor"; nama: string; ket: string; kelompok: FgKelompok[]; kegiatan: string[] };
 
-const KEGIATAN_UMUM = ["Outbound & fun games", "Malam keakraban", "Foto keluarga besar"];
+const KEGIATAN_UMUM = ["Fun Game", "Company Building", "Gala Dinner", "Entertainment", "Malam keakraban", "Foto keluarga besar"];
 
 export const familyGathering = {
   label: "PAKET FAMILY GATHERING",

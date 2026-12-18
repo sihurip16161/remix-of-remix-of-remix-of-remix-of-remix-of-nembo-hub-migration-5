@@ -52,6 +52,13 @@ describe("paket Family Gathering City Tour", () => {
     expect(bgr).toEqual(expect.arrayContaining(["Kebun Raya Bogor", "Telaga Warna", "Curug Bidadari", "Taman Safari Bogor"]));
   });
 
+  it("setiap kota menawarkan Fun Game, Company Building, Gala Dinner, dan Entertainment", () => {
+    const empat = ["Fun Game", "Company Building", "Gala Dinner", "Entertainment"];
+    for (const k of familyGathering.kota) expect(k.kegiatan).toEqual(expect.arrayContaining(empat));
+    const pesan = pesanFamilyGathering({ ...dasar, kota: "bogor", kegiatan: empat });
+    expect(pesan).toContain("*Kegiatan Tambahan*\n- Fun Game\n- Company Building\n- Gala Dinner\n- Entertainment");
+  });
+
   it("hanya menulis tujuan dari kota yang dipilih: Garut, Bandung, atau Bogor", () => {
     const pesan = pesanFamilyGathering({ ...dasar, kota: "bandung", tujuan: ["Situ Bagendit", "Gedung Sate", "Jalan Braga"], kegiatan: ["Wisata Jeep Gunung Guntur"] });
     expect(pesan).toContain("*FAMILY GATHERING BANDUNG CITY TOUR*");
