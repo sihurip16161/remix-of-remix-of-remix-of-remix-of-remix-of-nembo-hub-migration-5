@@ -4,6 +4,7 @@ import { ArrowRight, BedDouble, CalendarDays, CalendarCheck, Users, Minus, Plus,
 import coverUrl from "@/assets/family-gathering-garut.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
+import { FgRundown } from "@/components/travel/fg-rundown";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { familyGathering as fg, fgItinerary, fgKota, fgLama, fgRombongan, fgSaran, fgTeks, fgTeksPeserta, fgTotalPeserta, waFamilyGatheringUrl, type FgKota, type FgPeserta, type FgRombongan } from "@/data/family-gathering-garut";
@@ -248,6 +249,7 @@ export function FamilyGatheringGarut() {
 
           <div className="mt-7 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
             <div className="rounded-2xl bg-secondary p-4 sm:p-5">
+              <FgRundown minta={{ jenis, kota: kotaId, berangkat, pulang, peserta, tujuan, kegiatan, jemput }} onButuhPeserta={() => { setKurangPeserta(true); setBukaPeserta(true); }}>
               <h3 className="font-semibold">Gambaran acara · {kota.nama} {lama ? lama.label : "(contoh 2 Hari 1 Malam)"}</h3>
               {itinerary.map((h) => (
                 <div key={h.hari} className="mt-3">
@@ -255,7 +257,7 @@ export function FamilyGatheringGarut() {
                   <ol className="ml-1.5 mt-2 space-y-2.5 border-l-2 border-dashed border-primary/40 pl-4 text-sm text-muted-foreground">{h.acara.map((a) => <li key={a} className="relative"><span aria-hidden className="absolute -left-[22px] top-1.5 size-2.5 rounded-full bg-primary ring-4 ring-secondary" />{fgTeks(a, kota)}</li>)}</ol>
                 </div>
               ))}
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">Susunan akhirnya mengikuti tujuan yang kamu pilih.</p>
+              </FgRundown>
             </div>
 
             <div>
