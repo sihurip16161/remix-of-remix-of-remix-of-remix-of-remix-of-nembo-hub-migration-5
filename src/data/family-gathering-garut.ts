@@ -2,7 +2,9 @@ import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { susunPesanWa } from "@/lib/wa-message";
 
 /** Paket Family Gathering City Tour: pelanggan memilih kota lalu tujuannya, harga dikonfirmasi admin. `{kota}` di teks diganti nama kota pilihan. */
-export type FgDurasi = { id: "1h" | "2h1m"; label: string; saran: string; itinerary: Array<{ hari: string; acara: string[] }> };
+/** Lama perjalanan dihitung dari tanggal berangkat dan pulang, bukan dipilih dari daftar paket. */
+export type FgLama = { hari: number; label: string };
+export type FgHariAcara = { hari: string; acara: string[] };
 export type FgTujuan = { nama: string; ket: string };
 export type FgKelompok = { judul: string; tujuan: FgTujuan[] };
 export type FgKota = { id: "garut" | "bandung" | "bogor"; nama: string; ket: string; kelompok: FgKelompok[]; kegiatan: string[] };
@@ -22,64 +24,48 @@ export const familyGathering = {
     "Tour leader",
     "Air mineral dan welcome snack",
     "Makan sesuai program",
-    "Penginapan 1 malam (paket 2 hari 1 malam)",
+    "Penginapan untuk perjalanan yang menginap",
     "Tiket masuk tempat wisata",
     "Dokumentasi foto dalam satu tautan",
     "P3K standar",
   ],
-  durasi: [
-    {
-      id: "1h",
-      label: "1 Hari",
-      saran: "Enaknya 3 sampai 4 tujuan supaya tidak terburu-buru.",
-      itinerary: [
-        {
-          hari: "Hari itu",
-          acara: [
-            "Penjemputan di titik kumpul yang disepakati",
-            "Perjalanan menuju {kota}",
-            "Tujuan pilihan pertama dan kedua",
-            "Makan siang menu khas {kota}",
-            "Fun games atau outbound ringan (bila dipilih)",
-            "Tujuan pilihan berikutnya",
-            "Belanja oleh-oleh khas {kota}",
-            "Pengantaran kembali ke titik kumpul",
-          ],
-        },
-      ],
-    },
-    {
-      id: "2h1m",
-      label: "2 Hari 1 Malam",
-      saran: "Leluasa untuk 5 sampai 7 tujuan, plus malam keakraban.",
-      itinerary: [
-        {
-          hari: "Hari pertama",
-          acara: [
-            "Penjemputan di titik kumpul yang disepakati",
-            "Perjalanan menuju {kota}",
-            "Tujuan pilihan pertama dan kedua",
-            "Makan siang menu khas {kota}",
-            "Check in penginapan dan istirahat",
-            "Outbound dan fun games (bila dipilih)",
-            "Makan malam",
-            "Malam keakraban",
-            "Bermalam di penginapan",
-          ],
-        },
-        {
-          hari: "Hari kedua",
-          acara: [
-            "Sarapan dan check out",
-            "City tour ke tujuan pilihan berikutnya",
-            "Belanja oleh-oleh khas {kota}",
-            "Makan siang sebelum pulang",
-            "Pengantaran kembali ke titik kumpul",
-          ],
-        },
-      ],
-    },
-  ] satisfies FgDurasi[] as FgDurasi[],
+  acara: {
+    sehari: [
+      "Penjemputan di titik kumpul yang disepakati",
+      "Perjalanan menuju {kota}",
+      "Tujuan pilihan pertama dan kedua",
+      "Makan siang menu khas {kota}",
+      "Fun game ringan (bila dipilih)",
+      "Tujuan pilihan berikutnya",
+      "Belanja oleh-oleh khas {kota}",
+      "Pengantaran kembali ke titik kumpul",
+    ],
+    pertama: [
+      "Penjemputan di titik kumpul yang disepakati",
+      "Perjalanan menuju {kota}",
+      "Tujuan pilihan pertama dan kedua",
+      "Makan siang menu khas {kota}",
+      "Check in penginapan dan istirahat",
+      "Fun game atau company building (bila dipilih)",
+      "Gala dinner atau makan malam bersama",
+      "Malam keakraban dan entertainment (bila dipilih)",
+      "Bermalam di penginapan",
+    ],
+    tengah: [
+      "Sarapan di penginapan",
+      "City tour ke tujuan pilihan berikutnya",
+      "Makan siang menu khas {kota}",
+      "Kegiatan tambahan pilihan rombongan",
+      "Makan malam dan bermalam di penginapan",
+    ],
+    terakhir: [
+      "Sarapan dan check out",
+      "City tour ke tujuan pilihan berikutnya",
+      "Belanja oleh-oleh khas {kota}",
+      "Makan siang sebelum pulang",
+      "Pengantaran kembali ke titik kumpul",
+    ],
+  },
   kota: [
     {
       id: "garut",
@@ -332,9 +318,10 @@ export const fgTeks = (teks: string, kota: FgKota) => teks.replaceAll("{kota}", 
 export type FgPesanan = {
   nama: string;
   kota: FgKota["id"];
-  durasi: FgDurasi["id"];
+  /** Tanggal berangkat dan pulang, `YYYY-MM-DD`; kosong berarti tanggalnya fleksibel. */
+  berangkat: string;
+  pulang: string;
   peserta: string;
-  tanggal: string;
   jemput: string;
   tujuan: string[];
   kegiatan: string[];
@@ -347,12 +334,39 @@ const tanggalPanjang = (iso: string) => {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 };
 
+const hariKe = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? Date.parse(`${iso}T00:00:00Z`) / 86_400_000 : Number.NaN);
+const labelLama = (hari: number) => (hari <= 1 ? "1 Hari" : `${hari} Hari ${hari - 1} Malam`);
+
+/** Lama perjalanan dari tanggal berangkat sampai pulang; pulang kosong atau lebih awal dianggap pulang hari itu juga. Tanpa tanggal berangkat hasilnya `null`. */
+export function fgLama(berangkat: string, pulang: string): FgLama | null {
+  const a = hariKe(berangkat);
+  if (Number.isNaN(a)) return null;
+  const b = hariKe(pulang);
+  const hari = Number.isNaN(b) || b < a ? 1 : b - a + 1;
+  return { hari, label: labelLama(hari) };
+}
+
+/** Gambaran acara untuk jumlah hari tertentu: hari pertama, hari-hari di tengah, lalu hari terakhir. */
+export function fgItinerary(hari: number): FgHariAcara[] {
+  const { sehari, pertama, tengah, terakhir } = familyGathering.acara;
+  if (hari <= 1) return [{ hari: "Hari itu", acara: sehari }];
+  return [
+    { hari: "Hari pertama", acara: pertama },
+    ...Array.from({ length: hari - 2 }, (_, i) => ({ hari: `Hari ke-${i + 2}`, acara: tengah })),
+    { hari: "Hari terakhir", acara: terakhir },
+  ];
+}
+
+/** Saran jumlah tujuan supaya perjalanan tidak terburu-buru. */
+export const fgSaran = (hari: number) =>
+  hari <= 1 ? "Enaknya 3 sampai 4 tujuan supaya tidak terburu-buru." : `Leluasa untuk ${hari * 3 - 1} sampai ${hari * 3 + 1} tujuan, plus malam keakraban.`;
+
 export function pesanFamilyGathering(p: FgPesanan): string {
   const kota = fgKota(p.kota);
   // Urutan mengikuti daftar di halaman, dan hanya nama yang memang ada di daftar kota itu.
   const tujuan = fgTujuanKota(kota.id).filter((n) => p.tujuan.includes(n));
   const kegiatan = kota.kegiatan.filter((k) => p.kegiatan.includes(k));
-  const durasi = familyGathering.durasi.find((d) => d.id === p.durasi) ?? familyGathering.durasi[0];
+  const lama = fgLama(p.berangkat, p.pulang);
   return susunPesanWa({
     judul: `Family Gathering ${kota.nama} City Tour`,
     salam: `Halo Nempo, saya ingin paket Family Gathering ${kota.nama} City Tour.`,
@@ -362,9 +376,10 @@ export function pesanFamilyGathering(p: FgPesanan): string {
         baris: [
           `Nama: ${p.nama.trim()}`,
           `Kota tujuan: ${kota.nama}`,
-          `Durasi: ${durasi?.label ?? ""}`,
+          ...(lama
+            ? [`Berangkat: ${tanggalPanjang(p.berangkat)}`, `Pulang: ${tanggalPanjang(lama.hari > 1 ? p.pulang : p.berangkat)}`, `Durasi: ${lama.label}`]
+            : ["Tanggal: Fleksibel"]),
           `Jumlah peserta: ${p.peserta.trim()} orang`,
-          `Tanggal: ${tanggalPanjang(p.tanggal) || "Fleksibel"}`,
           `Titik jemput: ${p.jemput.trim() || "Ingin diskusi"}`,
         ],
       },

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
-import { ArrowRight, BedDouble, CalendarDays, Users, ChevronLeft, ChevronRight, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, CalendarDays, CalendarCheck, Users, ChevronLeft, ChevronRight, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
 import coverUrl from "@/assets/family-gathering-garut.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { familyGathering as fg, fgKota, fgTeks, waFamilyGatheringUrl, type FgDurasi, type FgKota } from "@/data/family-gathering-garut";
+import { familyGathering as fg, fgItinerary, fgKota, fgLama, fgSaran, fgTeks, waFamilyGatheringUrl, type FgKota } from "@/data/family-gathering-garut";
 
 // Satu ukuran untuk semua kolom: tinggi 48px, lebar penuh, dan kolom tanggal mengikuti lebar kolom di iPhone.
 const inputClass = "block h-12 min-w-0 w-full max-w-full rounded-md border border-input bg-background px-3 text-left text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
@@ -32,10 +32,10 @@ const toggle = (list: string[], name: string) => (list.includes(name) ? list.fil
 /** Paket Family Gathering City Tour: pelanggan memilih kota dan tujuan, lalu formulir membuka WhatsApp Nempo. */
 export function FamilyGatheringGarut() {
   const [kotaId, setKotaId] = useState<FgKota["id"]>("garut");
-  const [durasi, setDurasi] = useState<FgDurasi["id"]>("2h1m");
   const [nama, setNama] = useState("");
   const [peserta, setPeserta] = useState("");
-  const [tanggal, setTanggal] = useState("");
+  const [berangkat, setBerangkat] = useState("");
+  const [pulang, setPulang] = useState("");
   const [jemput, setJemput] = useState("");
   const [tujuan, setTujuan] = useState<string[]>([]);
   const [grup, setGrup] = useState(0);
@@ -66,12 +66,17 @@ export function FamilyGatheringGarut() {
   // Ganti kota: pilihan tujuan dan kegiatan kota sebelumnya dikosongkan.
   const grupAktif = Math.min(grup, kota.kelompok.length - 1);
   const gantiKota = (id: FgKota["id"]) => { if (id === kotaId) return; setKotaId(id); setTujuan([]); setKegiatan([]); setGrup(0); };
-  const pilihan = fg.durasi.find((d) => d.id === durasi) ?? fg.durasi[0];
+  // Lama perjalanan mengikuti tanggal; sebelum tanggal diisi, gambaran acara memakai contoh 2 hari.
+  const lama = fgLama(berangkat, pulang);
+  const hari = lama?.hari ?? 2;
+  const itinerary = fgItinerary(hari);
+  // Tanggal pulang tidak boleh lebih awal dari berangkat.
+  const gantiBerangkat = (v: string) => { setBerangkat(v); if (!v || !pulang || pulang < v) setPulang(v); };
 
   // Tidak ada yang disimpan: formulir langsung membuka WhatsApp Nempo dari klik ini.
   const kirim = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    window.open(waFamilyGatheringUrl({ nama, kota: kotaId, durasi, peserta, tanggal, jemput, tujuan, kegiatan, tujuanLain, catatan }), "_blank", "noopener,noreferrer");
+    window.open(waFamilyGatheringUrl({ nama, kota: kotaId, berangkat, pulang, peserta, jemput, tujuan, kegiatan, tujuanLain, catatan }), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -89,11 +94,6 @@ export function FamilyGatheringGarut() {
       </div>
       <div className="relative -mt-8 px-4 sm:-mt-14 sm:px-8">
         <div role="group" aria-label="Cari paket Family Gathering" data-no-deer className="mx-auto max-w-3xl overflow-hidden rounded-3xl bg-card text-foreground shadow-2xl">
-          <div role="group" aria-label="Berapa lama?" className="grid grid-cols-2 border-b border-border">
-            {fg.durasi.map((d) => (
-              <button key={d.id} type="button" aria-pressed={durasi === d.id} onClick={() => setDurasi(d.id)} className={`-mb-px min-w-0 border-b-[3px] px-2 py-3.5 text-sm font-bold transition sm:text-base ${durasi === d.id ? "border-brand text-brand" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{d.label}</button>
-            ))}
-          </div>
           <div className="px-4 pb-5 pt-1 sm:px-7 sm:pb-7">
             <div className={baris}>
               <Bus className={ikonBaris} />
@@ -113,18 +113,24 @@ export function FamilyGatheringGarut() {
                 <p className="mt-1.5 text-xs leading-5 text-muted-foreground" aria-live="polite">{kota.ket}</p>
               </div>
             </div>
-            <div className="grid sm:grid-cols-2 sm:gap-6">
+            <div role="group" aria-label="Tanggal perjalanan" className="grid grid-cols-2 gap-4 sm:gap-6">
               <div className={baris}>
-                <CalendarDays className={ikonBaris} />
-                <div className="min-w-0 flex-1"><label htmlFor="fg-tanggal" className={labelBaris}>Rencana tanggal (opsional)</label><input id="fg-tanggal" form="susun" type="date" className={`${polos} appearance-none text-left`} value={tanggal} onChange={(e) => setTanggal(e.target.value)} /></div>
+                <CalendarDays className={`${ikonBaris} hidden sm:block`} />
+                <div className="min-w-0 flex-1"><label htmlFor="fg-berangkat" className={labelBaris}>Berangkat</label><input id="fg-berangkat" form="susun" type="date" className={`${polos} appearance-none text-left`} value={berangkat} onChange={(e) => gantiBerangkat(e.target.value)} /></div>
               </div>
               <div className={baris}>
-                <Users className={ikonBaris} />
-                <div className="min-w-0 flex-1"><label htmlFor="fg-peserta" className={labelBaris}>Jumlah peserta</label><input id="fg-peserta" form="susun" type="number" inputMode="numeric" min={2} max={1000} required className={polos} placeholder="Misal: 30 orang" value={peserta} onChange={(e) => setPeserta(e.target.value)} /></div>
+                <CalendarCheck className={`${ikonBaris} hidden sm:block`} />
+                <div className="min-w-0 flex-1"><label htmlFor="fg-pulang" className={labelBaris}>Pulang</label><input id="fg-pulang" form="susun" type="date" min={berangkat || undefined} disabled={!berangkat} className={`${polos} appearance-none text-left disabled:opacity-50`} value={pulang} onChange={(e) => setPulang(e.target.value)} /></div>
               </div>
             </div>
+            <p aria-live="polite" className="mt-2 text-xs leading-5 text-muted-foreground">
+              {lama ? <><span className="mr-2 inline-block rounded-full bg-brand-sky px-2.5 py-0.5 font-bold text-brand-navy">{lama.label}</span>{fgSaran(lama.hari)}</> : "Isi tanggal berangkat dan pulang, lamanya dihitung otomatis. Boleh dikosongkan kalau tanggalnya masih fleksibel."}
+            </p>
+            <div className={baris}>
+              <Users className={ikonBaris} />
+              <div className="min-w-0 flex-1"><label htmlFor="fg-peserta" className={labelBaris}>Jumlah peserta</label><input id="fg-peserta" form="susun" type="number" inputMode="numeric" min={2} max={1000} required className={polos} placeholder="Misal: 30 orang" value={peserta} onChange={(e) => setPeserta(e.target.value)} /></div>
+            </div>
             <a href="#tujuan" className="mt-5 flex h-14 items-center justify-center gap-2 rounded-full bg-brand px-5 text-base font-bold text-primary-foreground shadow-lg transition hover:-translate-y-0.5">Cari tujuan di {kota.nama}<ArrowRight className="size-5" /></a>
-            <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">{pilihan?.saran}</p>
           </div>
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-muted-foreground">{fg.deskripsi}</p>
@@ -206,10 +212,10 @@ export function FamilyGatheringGarut() {
 
           <div className="mt-7 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
             <div className="rounded-2xl bg-secondary p-4 sm:p-5">
-              <h3 className="font-semibold">Gambaran acara · {kota.nama} {pilihan?.label}</h3>
-              {pilihan?.itinerary.map((h) => (
+              <h3 className="font-semibold">Gambaran acara · {kota.nama} {lama ? lama.label : "(contoh 2 Hari 1 Malam)"}</h3>
+              {itinerary.map((h) => (
                 <div key={h.hari} className="mt-3">
-                  {(pilihan.itinerary.length > 1) && <p className="text-xs font-bold tracking-wide text-primary">{h.hari.toUpperCase()}</p>}
+                  {(itinerary.length > 1) && <p className="text-xs font-bold tracking-wide text-primary">{h.hari.toUpperCase()}</p>}
                   <ol className="ml-1.5 mt-2 space-y-2.5 border-l-2 border-dashed border-primary/40 pl-4 text-sm text-muted-foreground">{h.acara.map((a) => <li key={a} className="relative"><span aria-hidden className="absolute -left-[22px] top-1.5 size-2.5 rounded-full bg-primary ring-4 ring-secondary" />{fgTeks(a, kota)}</li>)}</ol>
                 </div>
               ))}
@@ -227,7 +233,7 @@ export function FamilyGatheringGarut() {
                 <span aria-hidden className="absolute -right-3 top-[4.25rem] size-6 rounded-full bg-card" />
                 <div className="flex items-end justify-between gap-3">
                   <div className="min-w-0"><p className="text-[11px] font-bold tracking-widest text-brand-sky">TIKET RENCANA</p><p className="truncate text-2xl font-extrabold leading-tight">{kota.nama}</p></div>
-                  <p className="shrink-0 text-right text-sm font-semibold">{pilihan?.label}<span className="block text-xs font-normal text-primary-foreground/80">{peserta ? `${peserta} orang` : "peserta belum diisi"}</span></p>
+                  <p className="shrink-0 text-right text-sm font-semibold">{lama?.label ?? "Tanggal fleksibel"}<span className="block text-xs font-normal text-primary-foreground/80">{peserta ? `${peserta} orang` : "peserta belum diisi"}</span></p>
                 </div>
                 <div className="mt-4 border-t-2 border-dashed border-primary-foreground/30 pt-3">
                   {tujuan.length || kegiatan.length ? (
