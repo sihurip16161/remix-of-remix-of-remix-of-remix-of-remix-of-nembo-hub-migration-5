@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { familyGathering, fgItinerary, fgLama, fgTujuanKota, pesanFamilyGathering, waFamilyGatheringUrl, type FgPesanan } from "./family-gathering-garut";
 import { mainNavItems } from "./main-nav-items";
 
-const dasar: FgPesanan = { nama: " Bu Rina ", kota: "garut", berangkat: "2027-01-16", pulang: "2027-01-17", peserta: "40", jemput: "Bandung", tujuan: [], kegiatan: [], tujuanLain: "", catatan: "" };
+const dasar: FgPesanan = { nama: " Bu Rina ", jenis: "perusahaan", instansi: " PT Maju Bersama ", kota: "garut", berangkat: "2027-01-16", pulang: "2027-01-17", peserta: "40", jemput: "Bandung", tujuan: [], kegiatan: [], tujuanLain: "", catatan: "" };
 
 describe("paket Family Gathering City Tour", () => {
   it("memberi pilihan tujuan tanpa nama kembar di tiga kota", () => {
@@ -18,7 +18,7 @@ describe("paket Family Gathering City Tour", () => {
   it("menulis tujuan yang dipilih pelanggan ke pesan WhatsApp, urut seperti di halaman", () => {
     const pesan = pesanFamilyGathering({ ...dasar, tujuan: ["Sentra Kulit Sukaregang", "Situ Bagendit", "Bukan di daftar"], kegiatan: ["Malam keakraban"], tujuanLain: "Pantai Santolo" });
     expect(pesan).toContain("*FAMILY GATHERING GARUT CITY TOUR*");
-    expect(pesan).toContain("Nama: Bu Rina\nKota tujuan: Garut\nBerangkat: Sabtu, 16 Januari 2027\nPulang: Minggu, 17 Januari 2027\nDurasi: 2 Hari 1 Malam\nJumlah peserta: 40 orang\nTitik jemput: Bandung");
+    expect(pesan).toContain("*Data Rombongan*\nJenis rombongan: Perusahaan\nNama perusahaan: PT Maju Bersama\nPenanggung jawab: Bu Rina\nKota tujuan: Garut\nBerangkat: Sabtu, 16 Januari 2027\nPulang: Minggu, 17 Januari 2027\nDurasi: 2 Hari 1 Malam\nJumlah peserta: 40 orang\nTitik jemput: Bandung");
     expect(pesan).toContain("*Tujuan Pilihan*\n1. Situ Bagendit\n2. Sentra Kulit Sukaregang\nTujuan lain: Pantai Santolo");
     expect(pesan).not.toContain("Bukan di daftar");
     expect(pesan).toContain("*Kegiatan Tambahan*\n- Malam keakraban");
@@ -45,6 +45,13 @@ describe("paket Family Gathering City Tour", () => {
     const fleksibel = pesanFamilyGathering({ ...dasar, berangkat: "", pulang: "" });
     expect(fleksibel).toContain("Tanggal: Fleksibel");
     expect(fleksibel).not.toContain("Durasi:");
+  });
+
+  it("menulis rombongan atas nama perusahaan, sekolah, komunitas, atau keluarga", () => {
+    expect(familyGathering.rombongan.map((r) => r.label)).toEqual(["Perusahaan", "Sekolah / Kampus", "Komunitas / Grup", "Keluarga Besar"]);
+    expect(pesanFamilyGathering({ ...dasar, jenis: "sekolah", instansi: "SMAN 1 Garut" })).toContain("Jenis rombongan: Sekolah / Kampus\nNama sekolah atau kampus: SMAN 1 Garut\nPenanggung jawab: Bu Rina");
+    expect(pesanFamilyGathering({ ...dasar, jenis: "komunitas", instansi: "Komunitas Sepeda" })).toContain("Nama komunitas atau grup: Komunitas Sepeda");
+    expect(pesanFamilyGathering({ ...dasar, jenis: "keluarga", instansi: "" })).toContain("Jenis rombongan: Keluarga Besar\nPenanggung jawab: Bu Rina");
   });
 
   it("Garut punya paling banyak pilihan tempat, termasuk pantai selatan", () => {

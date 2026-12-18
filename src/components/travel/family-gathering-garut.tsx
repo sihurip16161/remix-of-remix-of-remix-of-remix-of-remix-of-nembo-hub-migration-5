@@ -5,7 +5,7 @@ import coverUrl from "@/assets/family-gathering-garut.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { familyGathering as fg, fgItinerary, fgKota, fgLama, fgSaran, fgTeks, waFamilyGatheringUrl, type FgKota } from "@/data/family-gathering-garut";
+import { familyGathering as fg, fgItinerary, fgKota, fgLama, fgRombongan, fgSaran, fgTeks, waFamilyGatheringUrl, type FgKota, type FgRombongan } from "@/data/family-gathering-garut";
 
 // Satu ukuran untuk semua kolom: tinggi 48px, lebar penuh, dan kolom tanggal mengikuti lebar kolom di iPhone.
 const inputClass = "block h-12 min-w-0 w-full max-w-full rounded-md border border-input bg-background px-3 text-left text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
@@ -33,6 +33,8 @@ const toggle = (list: string[], name: string) => (list.includes(name) ? list.fil
 export function FamilyGatheringGarut() {
   const [kotaId, setKotaId] = useState<FgKota["id"]>("garut");
   const [nama, setNama] = useState("");
+  const [jenis, setJenis] = useState<FgRombongan["id"]>("perusahaan");
+  const [instansi, setInstansi] = useState("");
   const [peserta, setPeserta] = useState("");
   const [berangkat, setBerangkat] = useState("");
   const [pulang, setPulang] = useState("");
@@ -63,6 +65,7 @@ export function FamilyGatheringGarut() {
     return () => clearInterval(id);
   }, [jalan]);
   const kota = fgKota(kotaId);
+  const rombongan = fgRombongan(jenis);
   // Ganti kota: pilihan tujuan dan kegiatan kota sebelumnya dikosongkan.
   const grupAktif = Math.min(grup, kota.kelompok.length - 1);
   const gantiKota = (id: FgKota["id"]) => { if (id === kotaId) return; setKotaId(id); setTujuan([]); setKegiatan([]); setGrup(0); };
@@ -76,7 +79,7 @@ export function FamilyGatheringGarut() {
   // Tidak ada yang disimpan: formulir langsung membuka WhatsApp Nempo dari klik ini.
   const kirim = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    window.open(waFamilyGatheringUrl({ nama, kota: kotaId, berangkat, pulang, peserta, jemput, tujuan, kegiatan, tujuanLain, catatan }), "_blank", "noopener,noreferrer");
+    window.open(waFamilyGatheringUrl({ nama, jenis, instansi, kota: kotaId, berangkat, pulang, peserta, jemput, tujuan, kegiatan, tujuanLain, catatan }), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -223,11 +226,19 @@ export function FamilyGatheringGarut() {
             </div>
 
             <div>
-              <h3><Langkah n={3}>Data pemesan</Langkah></h3>
-              <div className="mt-3">
-                <div className="min-w-0"><label htmlFor="fg-nama" className={labelClass}>Nama pemesan</label><input id="fg-nama" required maxLength={80} className={inputClass} placeholder="Nama kamu" value={nama} onChange={(e) => setNama(e.target.value)} /></div>
+              <h3><Langkah n={3}>Kenalkan rombonganmu</Langkah></h3>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">Supaya tim Nempo bisa menyapa dan menyiapkan penawaran atas nama yang tepat.</p>
+              <div role="group" aria-label="Rombongan dari mana?" className="mt-4">
+                <p className={labelClass}>Rombongan dari mana?</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {fg.rombongan.map((r) => { const on = jenis === r.id; return (
+                    <button key={r.id} type="button" aria-pressed={on} onClick={() => setJenis(r.id)} className={`h-11 min-w-0 rounded-full border px-2 text-sm font-bold transition ${on ? "border-brand-navy bg-brand-navy text-primary-foreground" : "border-border bg-background text-brand-navy hover:border-brand/40"}`}>{r.label}</button>
+                  ); })}
+                </div>
               </div>
-              <div className="mt-4"><label htmlFor="fg-catatan" className={labelClass}>Catatan (opsional)</label><textarea id="fg-catatan" rows={2} maxLength={1000} className={areaClass} placeholder="Ada lansia atau balita, menu makan, kebutuhan khusus…" value={catatan} onChange={(e) => setCatatan(e.target.value)} /></div>
+              <div className="mt-4 min-w-0"><label htmlFor="fg-instansi" className={labelClass}>{rombongan.namaLabel}</label><input id="fg-instansi" required={rombongan.wajib} maxLength={100} className={inputClass} placeholder={rombongan.contoh} value={instansi} onChange={(e) => setInstansi(e.target.value)} /></div>
+              <div className="mt-4 min-w-0"><label htmlFor="fg-nama" className={labelClass}>Nama penanggung jawab</label><input id="fg-nama" required maxLength={80} className={inputClass} placeholder="Nama yang bisa kami hubungi" value={nama} onChange={(e) => setNama(e.target.value)} /></div>
+              <div className="mt-4"><label htmlFor="fg-catatan" className={labelClass}>Ada yang perlu kami tahu? (opsional)</label><textarea id="fg-catatan" rows={2} maxLength={1000} className={areaClass} placeholder="Misal: ada lansia atau balita, pilihan menu makan, tema acara, atau kebutuhan khusus lainnya" value={catatan} onChange={(e) => setCatatan(e.target.value)} /></div>
               <div aria-live="polite" aria-label="Ringkasan pilihan" role="group" className="relative mt-5 overflow-hidden rounded-2xl bg-brand-navy p-4 text-primary-foreground">
                 <span aria-hidden className="absolute -left-3 top-[4.25rem] size-6 rounded-full bg-card" />
                 <span aria-hidden className="absolute -right-3 top-[4.25rem] size-6 rounded-full bg-card" />

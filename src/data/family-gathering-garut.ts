@@ -4,6 +4,8 @@ import { susunPesanWa } from "@/lib/wa-message";
 /** Paket Family Gathering City Tour: pelanggan memilih kota lalu tujuannya, harga dikonfirmasi admin. `{kota}` di teks diganti nama kota pilihan. */
 /** Lama perjalanan dihitung dari tanggal berangkat dan pulang, bukan dipilih dari daftar paket. */
 export type FgLama = { hari: number; label: string };
+/** Rombongan datang atas nama siapa; `wajib` menandai nama yang harus diisi. */
+export type FgRombongan = { id: "perusahaan" | "sekolah" | "komunitas" | "keluarga"; label: string; namaLabel: string; contoh: string; wajib: boolean };
 export type FgHariAcara = { hari: string; acara: string[] };
 export type FgTujuan = { nama: string; ket: string };
 export type FgKelompok = { judul: string; tujuan: FgTujuan[] };
@@ -29,6 +31,12 @@ export const familyGathering = {
     "Dokumentasi foto dalam satu tautan",
     "P3K standar",
   ],
+  rombongan: [
+    { id: "perusahaan", label: "Perusahaan", namaLabel: "Nama perusahaan", contoh: "Misal: PT Maju Bersama", wajib: true },
+    { id: "sekolah", label: "Sekolah / Kampus", namaLabel: "Nama sekolah atau kampus", contoh: "Misal: SMAN 1 Garut", wajib: true },
+    { id: "komunitas", label: "Komunitas / Grup", namaLabel: "Nama komunitas atau grup", contoh: "Misal: Komunitas Sepeda Garut", wajib: true },
+    { id: "keluarga", label: "Keluarga Besar", namaLabel: "Nama keluarga besar (opsional)", contoh: "Misal: Keluarga Besar H. Ahmad", wajib: false },
+  ] satisfies FgRombongan[] as FgRombongan[],
   acara: {
     sehari: [
       "Penjemputan di titik kumpul yang disepakati",
@@ -311,12 +319,17 @@ export const familyGathering = {
 };
 
 export const fgKota = (id: string): FgKota => familyGathering.kota.find((k) => k.id === id) ?? (familyGathering.kota[0] as FgKota);
+export const fgRombongan = (id: string): FgRombongan => familyGathering.rombongan.find((r) => r.id === id) ?? (familyGathering.rombongan[0] as FgRombongan);
 export const fgTujuanKota = (id: string) => fgKota(id).kelompok.flatMap((k) => k.tujuan.map((t) => t.nama));
 /** Mengganti `{kota}` di teks gambaran acara dengan nama kota pilihan. */
 export const fgTeks = (teks: string, kota: FgKota) => teks.replaceAll("{kota}", kota.nama);
 
 export type FgPesanan = {
+  /** Nama penanggung jawab rombongan. */
   nama: string;
+  jenis: FgRombongan["id"];
+  /** Nama perusahaan, sekolah, komunitas, atau keluarga besar. */
+  instansi: string;
   kota: FgKota["id"];
   /** Tanggal berangkat dan pulang, `YYYY-MM-DD`; kosong berarti tanggalnya fleksibel. */
   berangkat: string;
@@ -367,14 +380,17 @@ export function pesanFamilyGathering(p: FgPesanan): string {
   const tujuan = fgTujuanKota(kota.id).filter((n) => p.tujuan.includes(n));
   const kegiatan = kota.kegiatan.filter((k) => p.kegiatan.includes(k));
   const lama = fgLama(p.berangkat, p.pulang);
+  const rombongan = fgRombongan(p.jenis);
   return susunPesanWa({
     judul: `Family Gathering ${kota.nama} City Tour`,
     salam: `Halo Nempo, saya ingin paket Family Gathering ${kota.nama} City Tour.`,
     bagian: [
       {
-        judul: "Data Pemesan",
+        judul: "Data Rombongan",
         baris: [
-          `Nama: ${p.nama.trim()}`,
+          `Jenis rombongan: ${rombongan.label}`,
+          p.instansi.trim() && `${rombongan.namaLabel.replace(" (opsional)", "")}: ${p.instansi.trim()}`,
+          `Penanggung jawab: ${p.nama.trim()}`,
           `Kota tujuan: ${kota.nama}`,
           ...(lama
             ? [`Berangkat: ${tanggalPanjang(p.berangkat)}`, `Pulang: ${tanggalPanjang(lama.hari > 1 ? p.pulang : p.berangkat)}`, `Durasi: ${lama.label}`]
