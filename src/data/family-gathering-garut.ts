@@ -159,7 +159,7 @@ export const familyGathering = {
     {
       id: "bandung",
       nama: "Bandung",
-      ket: "Ikon kota, Lembang, dan Ciwidey",
+      ket: "Ikon kota, Lembang, Dago, dan Ciwidey",
       kegiatan: KEGIATAN_UMUM,
       kelompok: [
         {
@@ -169,21 +169,61 @@ export const familyGathering = {
             { nama: "Gedung Merdeka & Jalan Asia Afrika", ket: "Kawasan bersejarah" },
             { nama: "Alun-Alun Bandung", ket: "Masjid Raya dan taman kota" },
             { nama: "Jalan Braga", ket: "Jalan tua untuk jalan santai dan foto" },
+            { nama: "Masjid Raya Al Jabbar", ket: "Masjid terapung di Gedebage" },
+            { nama: "Museum Geologi", ket: "Fosil dan batuan, cocok untuk anak" },
+            { nama: "Kebun Binatang Bandung", ket: "Satwa di tengah kota" },
+            { nama: "Bandung Tour on Bus (Bandros)", ket: "Keliling kota naik bus wisata" },
           ],
         },
         {
-          judul: "Lembang & alam",
+          judul: "Lembang",
           tujuan: [
             { nama: "Tangkuban Perahu", ket: "Kawah gunung di Lembang" },
             { nama: "Floating Market Lembang", ket: "Pasar apung dan wahana keluarga" },
+            { nama: "Farmhouse Susu Lembang", ket: "Rumah ala Eropa dan susu segar" },
+            { nama: "The Great Asia Africa", ket: "Miniatur negara Asia dan Afrika" },
+            { nama: "Orchid Forest Cikole", ket: "Hutan pinus dan taman anggrek" },
+            { nama: "Dusun Bambu", ket: "Danau, saung, dan taman bermain" },
+            { nama: "De Ranch", ket: "Berkuda dan wahana anak" },
+            { nama: "Observatorium Bosscha", ket: "Teropong bintang bersejarah" },
+          ],
+        },
+        {
+          judul: "Bandung utara & Dago",
+          tujuan: [
+            { nama: "Tebing Keraton", ket: "Pemandangan hutan dari atas tebing" },
+            { nama: "Taman Hutan Raya Djuanda", ket: "Hutan kota, Goa Jepang dan Goa Belanda" },
+            { nama: "Punclut", ket: "Makan sambil melihat kota dari atas" },
+            { nama: "Curug Dago", ket: "Air terjun dekat kota" },
+          ],
+        },
+        {
+          judul: "Ciwidey & Pangalengan",
+          tujuan: [
             { nama: "Kawah Putih Ciwidey", ket: "Danau kawah di Bandung selatan" },
+            { nama: "Situ Patenggang", ket: "Danau di tengah kebun teh" },
+            { nama: "Kebun Teh Rancabali", ket: "Hamparan teh untuk foto rombongan" },
+            { nama: "Ranca Upas", ket: "Penangkaran rusa dan perkemahan" },
+            { nama: "Glamping Lakeside Rancabali", ket: "Resto kapal pinisi di tepi danau" },
+            { nama: "Situ Cileunca", ket: "Danau dan arung jeram Pangalengan" },
+            { nama: "Nimo Highland", ket: "Jembatan kaca di kebun teh" },
           ],
         },
         {
           judul: "Air panas & budaya",
           tujuan: [
             { nama: "Sari Ater Hot Spring", ket: "Pemandian air panas Ciater" },
+            { nama: "Air panas Ciwalini", ket: "Kolam air panas di kebun teh Ciwidey" },
             { nama: "Saung Angklung Udjo", ket: "Pertunjukan angklung" },
+            { nama: "Museum Konferensi Asia Afrika", ket: "Sejarah KAA 1955" },
+          ],
+        },
+        {
+          judul: "Wahana keluarga",
+          tujuan: [
+            { nama: "Trans Studio Bandung", ket: "Taman bermain dalam ruangan" },
+            { nama: "Kampung Gajah Wonderland", ket: "Wahana keluarga di Parongpong" },
+            { nama: "Kiara Artha Park", ket: "Taman kota dan air mancur" },
           ],
         },
         {
@@ -191,6 +231,8 @@ export const familyGathering = {
           tujuan: [
             { nama: "Pusat oleh-oleh Bandung", ket: "Bolu, brownies, batagor" },
             { nama: "Factory outlet", ket: "Belanja pakaian" },
+            { nama: "Pasar Baru Trade Center", ket: "Kain, pakaian, dan oleh-oleh" },
+            { nama: "Sentra sepatu Cibaduyut", ket: "Sepatu dan tas kulit" },
             { nama: "Kuliner khas Bandung", ket: "Nasi timbel, batagor, surabi" },
           ],
         },

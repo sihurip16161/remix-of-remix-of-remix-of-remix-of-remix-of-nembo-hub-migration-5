@@ -40,6 +40,12 @@ describe("paket Family Gathering City Tour", () => {
     expect(garut).toEqual(expect.arrayContaining(["Pantai Santolo", "Kawah Papandayan", "Curug Orok", "Situ Bagendit"]));
   });
 
+  it("Bandung punya banyak pilihan tempat dari kota sampai Ciwidey", () => {
+    const bdg = fgTujuanKota("bandung");
+    expect(bdg.length).toBeGreaterThanOrEqual(30);
+    expect(bdg).toEqual(expect.arrayContaining(["Gedung Sate", "Tangkuban Perahu", "Situ Patenggang", "Tebing Keraton"]));
+  });
+
   it("hanya menulis tujuan dari kota yang dipilih: Garut, Bandung, atau Bogor", () => {
     const pesan = pesanFamilyGathering({ ...dasar, kota: "bandung", tujuan: ["Situ Bagendit", "Gedung Sate", "Jalan Braga"], kegiatan: ["Wisata Jeep Gunung Guntur"] });
     expect(pesan).toContain("*FAMILY GATHERING BANDUNG CITY TOUR*");

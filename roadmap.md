@@ -225,3 +225,4 @@
 - [x] 18 Des 2026: Family Gathering: bagian "Semua sudah diurus" jadi slider geser ke samping, berjalan otomatis dan bisa disentuh.
 - [x] 18 Des 2026: Family Gathering: tampilan dibuat seperti contoh gambar kiriman pemilik (IMG_6472, IMG_6473).
 - [x] 18 Des 2026: Family Gathering: pilihan tempat di Garut diperbanyak.
+- [x] 18 Des 2026: Family Gathering: pilihan tempat di Bandung diperbanyak.
