@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
-import { ArrowRight, BedDouble, CalendarDays, CalendarCheck, Users, ChevronLeft, ChevronRight, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, CalendarDays, CalendarCheck, Users, Minus, Plus, X, ChevronLeft, ChevronRight, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
 import coverUrl from "@/assets/family-gathering-garut.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { familyGathering as fg, fgItinerary, fgKota, fgLama, fgRombongan, fgSaran, fgTeks, waFamilyGatheringUrl, type FgKota, type FgRombongan } from "@/data/family-gathering-garut";
+import { familyGathering as fg, fgItinerary, fgKota, fgLama, fgRombongan, fgSaran, fgTeks, fgTeksPeserta, fgTotalPeserta, waFamilyGatheringUrl, type FgKota, type FgPeserta, type FgRombongan } from "@/data/family-gathering-garut";
 
 // Satu ukuran untuk semua kolom: tinggi 48px, lebar penuh, dan kolom tanggal mengikuti lebar kolom di iPhone.
 const inputClass = "block h-12 min-w-0 w-full max-w-full rounded-md border border-input bg-background px-3 text-left text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
@@ -35,7 +36,9 @@ export function FamilyGatheringGarut() {
   const [nama, setNama] = useState("");
   const [jenis, setJenis] = useState<FgRombongan["id"]>("perusahaan");
   const [instansi, setInstansi] = useState("");
-  const [peserta, setPeserta] = useState("");
+  const [peserta, setPeserta] = useState<FgPeserta>({ dewasa: 0, anak: 0, balita: 0 });
+  const [bukaPeserta, setBukaPeserta] = useState(false);
+  const [kurangPeserta, setKurangPeserta] = useState(false);
   const [berangkat, setBerangkat] = useState("");
   const [pulang, setPulang] = useState("");
   const [jemput, setJemput] = useState("");
@@ -65,6 +68,8 @@ export function FamilyGatheringGarut() {
     return () => clearInterval(id);
   }, [jalan]);
   const kota = fgKota(kotaId);
+  const total = fgTotalPeserta(peserta);
+  const aturPeserta = (id: keyof FgPeserta, n: number) => { setKurangPeserta(false); setPeserta((p) => ({ ...p, [id]: Math.max(0, Math.min(1000, Number.isFinite(n) ? Math.floor(n) : 0)) })); };
   const rombongan = fgRombongan(jenis);
   // Ganti kota: pilihan tujuan dan kegiatan kota sebelumnya dikosongkan.
   const grupAktif = Math.min(grup, kota.kelompok.length - 1);
@@ -79,6 +84,8 @@ export function FamilyGatheringGarut() {
   // Tidak ada yang disimpan: formulir langsung membuka WhatsApp Nempo dari klik ini.
   const kirim = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Jumlah peserta diisi lewat lembar pilihan, jadi dicek di sini: kurang dari minimal membuka lembarnya.
+    if (total < fg.minimalPeserta) { setKurangPeserta(true); setBukaPeserta(true); return; }
     window.open(waFamilyGatheringUrl({ nama, jenis, instansi, kota: kotaId, berangkat, pulang, peserta, jemput, tujuan, kegiatan, tujuanLain, catatan }), "_blank", "noopener,noreferrer");
   };
 
@@ -129,16 +136,42 @@ export function FamilyGatheringGarut() {
             <p aria-live="polite" className="mt-2 text-xs leading-5 text-muted-foreground">
               {lama ? <><span className="mr-2 inline-block rounded-full bg-brand-sky px-2.5 py-0.5 font-bold text-brand-navy">{lama.label}</span>{fgSaran(lama.hari)}</> : "Isi tanggal berangkat dan pulang, lamanya dihitung otomatis. Boleh dikosongkan kalau tanggalnya masih fleksibel."}
             </p>
-            <div className={baris}>
+            <button type="button" aria-haspopup="dialog" aria-label={`Jumlah peserta: ${total ? fgTeksPeserta(peserta) : "belum diisi"}`} onClick={() => setBukaPeserta(true)} className={`${baris} w-full text-left`}>
               <Users className={ikonBaris} />
-              <div className="min-w-0 flex-1"><label htmlFor="fg-peserta" className={labelBaris}>Jumlah peserta</label><input id="fg-peserta" form="susun" type="number" inputMode="numeric" min={2} max={1000} required className={polos} placeholder="Misal: 30 orang" value={peserta} onChange={(e) => setPeserta(e.target.value)} /></div>
-            </div>
+              <span className="min-w-0 flex-1"><span className={labelBaris}>Jumlah peserta</span><span className={`block truncate py-1.5 text-base ${total ? "font-bold text-foreground" : "text-muted-foreground"}`}>{total ? fgTeksPeserta(peserta) : "Ketuk untuk mengisi"}</span></span>
+              <ChevronRight className="size-5 shrink-0 text-muted-foreground" />
+            </button>
             <a href="#tujuan" className="mt-5 flex h-14 items-center justify-center gap-2 rounded-full bg-brand px-5 text-base font-bold text-primary-foreground shadow-lg transition hover:-translate-y-0.5">Cari tujuan di {kota.nama}<ArrowRight className="size-5" /></a>
           </div>
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-muted-foreground">{fg.deskripsi}</p>
       </div>
     </section>
+    <Drawer open={bukaPeserta} onOpenChange={setBukaPeserta} shouldScaleBackground={false}>
+      <DrawerContent className="mx-auto max-w-md rounded-t-3xl border-0 bg-card pb-[max(1rem,env(safe-area-inset-bottom))] text-foreground">
+        <div className="flex items-center gap-3 border-b border-border px-5 py-4">
+          <DrawerClose aria-label="Tutup" className="grid size-9 shrink-0 place-items-center rounded-full text-foreground hover:bg-secondary"><X className="size-5" /></DrawerClose>
+          <DrawerTitle className="text-lg font-extrabold tracking-wide text-brand-navy">TAMBAHKAN PESERTA</DrawerTitle>
+        </div>
+        <DrawerDescription className="sr-only">Isi jumlah peserta dewasa, anak, dan balita.</DrawerDescription>
+        <ul className="px-5">
+          {fg.usia.map((u) => { const n = peserta[u.id]; return (
+            <li key={u.id} className="flex items-center gap-3 border-b border-border py-4">
+              <span className="min-w-0 flex-1"><span className="block text-base font-bold">{u.label}</span><span className="block text-xs text-muted-foreground">{u.ket}</span></span>
+              <button type="button" aria-label={`Kurangi ${u.label}`} disabled={n <= 0} onClick={() => aturPeserta(u.id, n - 1)} className="grid size-11 shrink-0 place-items-center rounded-full bg-secondary text-foreground transition disabled:opacity-40"><Minus className="size-5" /></button>
+              <input aria-label={`Jumlah ${u.label}`} type="number" inputMode="numeric" min={0} max={1000} value={n === 0 ? "" : n} placeholder="0" onChange={(e) => aturPeserta(u.id, Number(e.target.value))} className="h-11 w-14 shrink-0 rounded-lg bg-transparent text-center text-lg font-bold text-foreground outline-hidden placeholder:text-foreground focus:bg-secondary [appearance:textfield]" />
+              <button type="button" aria-label={`Tambah ${u.label}`} disabled={n >= 1000} onClick={() => aturPeserta(u.id, n + 1)} className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-sky text-brand transition disabled:opacity-40"><Plus className="size-5" /></button>
+            </li>
+          ); })}
+        </ul>
+        <div className="px-5 pt-4">
+          <p role="status" className={`mb-3 text-center text-sm ${kurangPeserta && total < fg.minimalPeserta ? "font-semibold text-destructive" : "text-muted-foreground"}`}>
+            {total < fg.minimalPeserta ? `Isi dulu jumlah pesertanya, minimal ${fg.minimalPeserta} orang. Angkanya juga bisa diketik langsung.` : `Total ${fgTeksPeserta(peserta)}`}
+          </p>
+          <DrawerClose className="flex h-14 w-full items-center justify-center rounded-full bg-brand text-base font-bold text-primary-foreground shadow-lg">Selesai</DrawerClose>
+        </div>
+      </DrawerContent>
+    </Drawer>
     <section id="family-gathering" className="bg-brand-sky/40 px-5 py-8 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-6xl">
         <ol className="grid gap-3 sm:grid-cols-3">
@@ -244,7 +277,7 @@ export function FamilyGatheringGarut() {
                 <span aria-hidden className="absolute -right-3 top-[4.25rem] size-6 rounded-full bg-card" />
                 <div className="flex items-end justify-between gap-3">
                   <div className="min-w-0"><p className="text-[11px] font-bold tracking-widest text-brand-sky">TIKET RENCANA</p><p className="truncate text-2xl font-extrabold leading-tight">{kota.nama}</p></div>
-                  <p className="shrink-0 text-right text-sm font-semibold">{lama?.label ?? "Tanggal fleksibel"}<span className="block text-xs font-normal text-primary-foreground/80">{peserta ? `${peserta} orang` : "peserta belum diisi"}</span></p>
+                  <p className="shrink-0 text-right text-sm font-semibold">{lama?.label ?? "Tanggal fleksibel"}<span className="block text-xs font-normal text-primary-foreground/80">{total ? `${total} orang` : "peserta belum diisi"}</span></p>
                 </div>
                 <div className="mt-4 border-t-2 border-dashed border-primary-foreground/30 pt-3">
                   {tujuan.length || kegiatan.length ? (

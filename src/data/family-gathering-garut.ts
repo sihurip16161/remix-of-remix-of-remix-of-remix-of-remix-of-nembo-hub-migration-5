@@ -6,6 +6,8 @@ import { susunPesanWa } from "@/lib/wa-message";
 export type FgLama = { hari: number; label: string };
 /** Rombongan datang atas nama siapa; `wajib` menandai nama yang harus diisi. */
 export type FgRombongan = { id: "perusahaan" | "sekolah" | "komunitas" | "keluarga"; label: string; namaLabel: string; contoh: string; wajib: boolean };
+/** Jumlah peserta per kelompok usia. */
+export type FgPeserta = { dewasa: number; anak: number; balita: number };
 export type FgHariAcara = { hari: string; acara: string[] };
 export type FgTujuan = { nama: string; ket: string };
 export type FgKelompok = { judul: string; tujuan: FgTujuan[] };
@@ -37,6 +39,13 @@ export const familyGathering = {
     { id: "komunitas", label: "Komunitas / Grup", namaLabel: "Nama komunitas atau grup", contoh: "Misal: Komunitas Sepeda Garut", wajib: true },
     { id: "keluarga", label: "Keluarga Besar", namaLabel: "Nama keluarga besar (opsional)", contoh: "Misal: Keluarga Besar H. Ahmad", wajib: false },
   ] satisfies FgRombongan[] as FgRombongan[],
+  usia: [
+    { id: "dewasa", label: "Dewasa", ket: "12 tahun ke atas" },
+    { id: "anak", label: "Anak", ket: "2 – 11 tahun" },
+    { id: "balita", label: "Balita", ket: "Di bawah 2 tahun" },
+  ] satisfies Array<{ id: keyof FgPeserta; label: string; ket: string }> as Array<{ id: keyof FgPeserta; label: string; ket: string }>,
+  /** Rombongan paling sedikit sebanyak ini. */
+  minimalPeserta: 2,
   acara: {
     sehari: [
       "Penjemputan di titik kumpul yang disepakati",
@@ -320,6 +329,14 @@ export const familyGathering = {
 
 export const fgKota = (id: string): FgKota => familyGathering.kota.find((k) => k.id === id) ?? (familyGathering.kota[0] as FgKota);
 export const fgRombongan = (id: string): FgRombongan => familyGathering.rombongan.find((r) => r.id === id) ?? (familyGathering.rombongan[0] as FgRombongan);
+const bulat = (n: number) => (Number.isFinite(n) && n > 0 ? Math.floor(n) : 0);
+export const fgTotalPeserta = (p: FgPeserta) => bulat(p.dewasa) + bulat(p.anak) + bulat(p.balita);
+/** "45 orang (40 dewasa, 4 anak, 1 balita)"; rinciannya hanya ditulis bila ada anak atau balita. */
+export function fgTeksPeserta(p: FgPeserta): string {
+  const total = fgTotalPeserta(p);
+  const rinci = familyGathering.usia.map((u) => ({ n: bulat(p[u.id]), label: u.label.toLowerCase() })).filter((r) => r.n > 0);
+  return bulat(p.anak) + bulat(p.balita) > 0 ? `${total} orang (${rinci.map((r) => `${r.n} ${r.label}`).join(", ")})` : `${total} orang`;
+}
 export const fgTujuanKota = (id: string) => fgKota(id).kelompok.flatMap((k) => k.tujuan.map((t) => t.nama));
 /** Mengganti `{kota}` di teks gambaran acara dengan nama kota pilihan. */
 export const fgTeks = (teks: string, kota: FgKota) => teks.replaceAll("{kota}", kota.nama);
@@ -334,7 +351,7 @@ export type FgPesanan = {
   /** Tanggal berangkat dan pulang, `YYYY-MM-DD`; kosong berarti tanggalnya fleksibel. */
   berangkat: string;
   pulang: string;
-  peserta: string;
+  peserta: FgPeserta;
   jemput: string;
   tujuan: string[];
   kegiatan: string[];
@@ -395,7 +412,7 @@ export function pesanFamilyGathering(p: FgPesanan): string {
           ...(lama
             ? [`Berangkat: ${tanggalPanjang(p.berangkat)}`, `Pulang: ${tanggalPanjang(lama.hari > 1 ? p.pulang : p.berangkat)}`, `Durasi: ${lama.label}`]
             : ["Tanggal: Fleksibel"]),
-          `Jumlah peserta: ${p.peserta.trim()} orang`,
+          `Jumlah peserta: ${fgTeksPeserta(p.peserta)}`,
           `Titik jemput: ${p.jemput.trim() || "Ingin diskusi"}`,
         ],
       },

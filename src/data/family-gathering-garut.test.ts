@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { familyGathering, fgItinerary, fgLama, fgTujuanKota, pesanFamilyGathering, waFamilyGatheringUrl, type FgPesanan } from "./family-gathering-garut";
+import { familyGathering, fgItinerary, fgLama, fgTeksPeserta, fgTotalPeserta, fgTujuanKota, pesanFamilyGathering, waFamilyGatheringUrl, type FgPesanan } from "./family-gathering-garut";
 import { mainNavItems } from "./main-nav-items";
 
-const dasar: FgPesanan = { nama: " Bu Rina ", jenis: "perusahaan", instansi: " PT Maju Bersama ", kota: "garut", berangkat: "2027-01-16", pulang: "2027-01-17", peserta: "40", jemput: "Bandung", tujuan: [], kegiatan: [], tujuanLain: "", catatan: "" };
+const dasar: FgPesanan = { nama: " Bu Rina ", jenis: "perusahaan", instansi: " PT Maju Bersama ", kota: "garut", berangkat: "2027-01-16", pulang: "2027-01-17", peserta: { dewasa: 40, anak: 0, balita: 0 }, jemput: "Bandung", tujuan: [], kegiatan: [], tujuanLain: "", catatan: "" };
 
 describe("paket Family Gathering City Tour", () => {
   it("memberi pilihan tujuan tanpa nama kembar di tiga kota", () => {
@@ -52,6 +52,14 @@ describe("paket Family Gathering City Tour", () => {
     expect(pesanFamilyGathering({ ...dasar, jenis: "sekolah", instansi: "SMAN 1 Garut" })).toContain("Jenis rombongan: Sekolah / Kampus\nNama sekolah atau kampus: SMAN 1 Garut\nPenanggung jawab: Bu Rina");
     expect(pesanFamilyGathering({ ...dasar, jenis: "komunitas", instansi: "Komunitas Sepeda" })).toContain("Nama komunitas atau grup: Komunitas Sepeda");
     expect(pesanFamilyGathering({ ...dasar, jenis: "keluarga", instansi: "" })).toContain("Jenis rombongan: Keluarga Besar\nPenanggung jawab: Bu Rina");
+  });
+
+  it("merinci jumlah peserta: dewasa, anak, dan balita", () => {
+    expect(fgTeksPeserta({ dewasa: 40, anak: 0, balita: 0 })).toBe("40 orang");
+    expect(fgTeksPeserta({ dewasa: 40, anak: 4, balita: 1 })).toBe("45 orang (40 dewasa, 4 anak, 1 balita)");
+    expect(fgTeksPeserta({ dewasa: 30, anak: 5, balita: 0 })).toBe("35 orang (30 dewasa, 5 anak)");
+    expect(fgTotalPeserta({ dewasa: 2.9, anak: -3, balita: Number.NaN })).toBe(2);
+    expect(pesanFamilyGathering({ ...dasar, peserta: { dewasa: 40, anak: 4, balita: 1 } })).toContain("Jumlah peserta: 45 orang (40 dewasa, 4 anak, 1 balita)\n");
   });
 
   it("Garut punya paling banyak pilihan tempat, termasuk pantai selatan", () => {
