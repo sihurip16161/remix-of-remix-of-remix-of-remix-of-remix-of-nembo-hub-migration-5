@@ -241,7 +241,7 @@ export const familyGathering = {
     {
       id: "bogor",
       nama: "Bogor",
-      ket: "Kebun Raya, Puncak, dan kuliner",
+      ket: "Kebun Raya, Puncak, curug, dan Sentul",
       kegiatan: KEGIATAN_UMUM,
       kelompok: [
         {
@@ -250,14 +250,34 @@ export const familyGathering = {
             { nama: "Kebun Raya Bogor", ket: "Taman luas di tengah kota" },
             { nama: "Kawasan Istana Bogor", ket: "Melihat istana dan rusa dari luar pagar" },
             { nama: "Jalan Suryakencana", ket: "Kawasan pecinan dan jajanan" },
+            { nama: "Tugu Kujang", ket: "Tugu ikon kota Bogor" },
+            { nama: "Museum Zoologi Bogor", ket: "Koleksi satwa awetan dan kerangka paus" },
+            { nama: "Museum PETA", ket: "Sejarah tentara Pembela Tanah Air" },
+            { nama: "Taman Sempur", ket: "Lapangan dan taman kota" },
           ],
         },
         {
-          judul: "Puncak & alam",
+          judul: "Puncak",
           tujuan: [
             { nama: "Kebun Teh Puncak", ket: "Jalan santai di kebun teh" },
+            { nama: "Kebun Teh Gunung Mas", ket: "Tea walk dan agrowisata teh" },
             { nama: "Telaga Warna", ket: "Danau di kawasan Puncak" },
+            { nama: "Masjid Atta'awun", ket: "Masjid di Puncak Pass" },
+            { nama: "Taman Wisata Riung Gunung", ket: "Bukit pandang kebun teh" },
+            { nama: "Taman Bunga Nusantara", ket: "Taman bunga bertema" },
+            { nama: "Kebun Raya Cibodas", ket: "Kebun raya di kaki Gunung Gede" },
+          ],
+        },
+        {
+          judul: "Curug & alam",
+          tujuan: [
             { nama: "Curug Cilember", ket: "Air terjun bertingkat" },
+            { nama: "Curug Bidadari", ket: "Air terjun dengan kolam di Sentul" },
+            { nama: "Curug Leuwi Hejo", ket: "Sungai jernih berbatu" },
+            { nama: "Curug Nangka", ket: "Air terjun di kaki Gunung Salak" },
+            { nama: "Gunung Pancar", ket: "Hutan pinus dan air panas" },
+            { nama: "Situ Gede", ket: "Danau di tepi hutan penelitian" },
+            { nama: "Gunung Salak Endah", ket: "Kawasan curug dan udara sejuk" },
           ],
         },
         {
@@ -266,6 +286,20 @@ export const familyGathering = {
             { nama: "Taman Safari Bogor", ket: "Melihat satwa dari kendaraan" },
             { nama: "Cimory Dairyland", ket: "Peternakan dan taman bermain" },
             { nama: "Taman Wisata Matahari", ket: "Wahana dan permainan keluarga" },
+            { nama: "The Jungle Waterpark", ket: "Wahana air untuk keluarga" },
+            { nama: "JungleLand Sentul", ket: "Taman bermain wahana" },
+            { nama: "Kuntum Farmfield", ket: "Memberi makan ternak dan memetik sayur" },
+            { nama: "Taman Wisata Mekarsari", ket: "Kebun buah dan wahana keluarga" },
+            { nama: "Devoyage Bogor", ket: "Taman bertema bangunan Eropa" },
+          ],
+        },
+        {
+          judul: "Budaya & edukasi",
+          tujuan: [
+            { nama: "Kampung Budaya Sindang Barang", ket: "Kampung adat Sunda" },
+            { nama: "Prasasti Batutulis", ket: "Peninggalan Kerajaan Pajajaran" },
+            { nama: "Pura Parahyangan Agung Jagatkarta", ket: "Pura di kaki Gunung Salak" },
+            { nama: "Sentra kerajinan Bogor", ket: "Melihat pembuatan kerajinan lokal" },
           ],
         },
         {
@@ -273,6 +307,8 @@ export const familyGathering = {
           tujuan: [
             { nama: "Pusat oleh-oleh Bogor", ket: "Roti unyil, lapis talas, asinan" },
             { nama: "Kuliner khas Bogor", ket: "Soto mi, doclang, cungkring" },
+            { nama: "Factory outlet Pajajaran", ket: "Belanja pakaian" },
+            { nama: "Sentra tas Tajur", ket: "Belanja tas dan koper" },
           ],
         },
       ],
